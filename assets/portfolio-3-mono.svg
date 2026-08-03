@@ -1,0 +1,27 @@
+<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgMono" cx="50%" cy="40%" r="75%">
+      <stop offset="0%" stop-color="#3a3a3a"/>
+      <stop offset="100%" stop-color="#111111"/>
+    </radialGradient>
+  </defs>
+
+  <circle cx="300" cy="300" r="280" fill="url(#bgMono)"/>
+
+  <!-- الشمس -->
+  <circle cx="300" cy="230" r="70" fill="#d9d9d9"/>
+
+  <!-- الجبال -->
+  <polygon points="60,480 240,220 340,360 420,260 540,480" fill="#8a8a8a"/>
+  <polygon points="60,480 220,300 320,480" fill="#4d4d4d"/>
+  <polygon points="320,480 420,300 540,480" fill="#5c5c5c"/>
+
+  <!-- نجوم -->
+  <circle cx="130" cy="120" r="4" fill="#cfcfcf"/>
+  <circle cx="470" cy="150" r="3" fill="#bfbfbf"/>
+  <circle cx="500" cy="100" r="5" fill="#dcdcdc"/>
+  <circle cx="90" cy="180" r="3" fill="#c8c8c8"/>
+
+  <!-- إطار خارجي -->
+  <circle cx="300" cy="300" r="280" fill="none" stroke="#5c5c5c" stroke-width="6"/>
+</svg>

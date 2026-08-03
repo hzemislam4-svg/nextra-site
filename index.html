@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nextra — a technology studio building websites, apps, AI systems, accounting software, cloud, and security for growing businesses. One idea, one lift to launch.">
+    <meta name="theme-color" content="#0e1317">
+    <meta property="og:title" content="Nextra — Smart technology, fairly priced">
+    <meta property="og:description" content="One idea, one lift to launch. Nextra plans, builds, and ships software for growing businesses.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="./assets/og-image.png">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230e1317'/%3E%3Cpath d='M16 4C23 12 26 18 26 23a10 10 0 0 1-20 0C6 18 9 12 16 4Z' fill='%23c9a33c'/%3E%3C/svg%3E">
+    <title>Nextra — Smart technology, fairly priced</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Organization","name":"Nextra","url":"https://nextra.tech","logo":"./assets/logo.svg","description":"Technology studio building web development, mobile apps, AI, accounting software, cloud computing, and cybersecurity.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"hello@nextra.tech"}}
+    </script>
+    <style>
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        :root{
+            --p:#3457c4;--pl:#5b7fe0;--a:#c9a33c;--rose:#c94f7c;
+            --bg:#0e1317;--bg2:#12191e;--bg3:#172027;
+            --cream:#ece7db;--ink:#1d1710;
+            --surf:rgba(236,231,219,.035);--bord:rgba(236,231,219,.12);
+            --tx:#ece7db;--txd:#a9b0ab;
+            --paper:#f4eddc;--paper2:#fcf7ea;
+            --r:18px;--max:1200px;
+            --ease-out:cubic-bezier(.2,.7,.2,1);
+            --ease-spring:cubic-bezier(.34,1.5,.64,1);
+            --t-micro:.15s;--t-fast:.25s;--t-std:.35s;
+        }
+        html{scroll-behavior:smooth}
+        body{font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden;line-height:1.75;-webkit-font-smoothing:antialiased}
+        h1,h2,h3,h4{font-family:'Sora',system-ui,sans-serif;line-height:1.22;font-weight:800;letter-spacing:-.02em}
+        h1{font-size:clamp(2.6rem,5.5vw,4.4rem)}
+        h2{font-size:clamp(1.9rem,4vw,2.9rem)}
+        h3{font-size:1.15rem}
+
+        .ctr{max-width:var(--max);margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
+        section{padding:clamp(5rem,10vw,8rem) 0}
+        img{max-width:100%;display:block}
+
+        .gt{color:var(--a);font-weight:800}
+        .sh{text-align:center;margin-bottom:clamp(2.5rem,5vw,4rem);position:relative}
+        .sh p{color:var(--txd);max-width:620px;margin:1rem auto 0;font-size:1.05rem}
+        .sh::after{content:'';display:block;width:200px;height:4px;margin:1.6rem auto 0;border-radius:99px;background:linear-gradient(90deg,var(--p) 0 18%,var(--pl) 18% 34%,var(--a) 34% 55%,var(--rose) 55% 78%,var(--p) 78% 100%)}
+
+        .btn{display:inline-flex;align-items:center;gap:.5rem;font-family:inherit;font-weight:700;font-size:1rem;padding:.9rem 2.1rem;border-radius:99px;border:none;cursor:pointer;text-decoration:none;transition:transform var(--t-std) var(--ease-out),box-shadow var(--t-std) var(--ease-out),background var(--t-std) var(--ease-out),border-color var(--t-std) var(--ease-out),color var(--t-std) var(--ease-out)}
+        .btn:active{transform:scale(.97);transition-duration:var(--t-micro)}
+        .bf{background:var(--a);color:var(--ink);box-shadow:0 10px 28px rgba(201,163,60,.26)}
+        .bf:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(201,163,60,.38)}
+        .bg{background:transparent;color:var(--tx);border:1.5px solid var(--bord)}
+        .bg:hover{border-color:var(--a);color:var(--a)}
+
+        .card{background:var(--surf);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--bord);border-radius:var(--r);transition:transform var(--t-std) var(--ease-out),border-color var(--t-std) var(--ease-out),box-shadow var(--t-std) var(--ease-out);box-shadow:0 10px 34px rgba(0,0,0,.22)}
+        .card:hover{transform:translateY(-6px);border-color:rgba(201,163,60,.38);box-shadow:0 16px 44px rgba(0,0,0,.28)}
+
+        /* ===== PIGMENT MOTES ===== */
+        .particles{position:fixed;inset:0;pointer-events:none;z-index:0}
+        .particle{position:absolute;width:2px;height:2px;background:rgba(201,163,60,.4);border-radius:50%;animation:drift linear infinite}
+        .particle:nth-child(3n){background:rgba(52,87,196,.4)}
+        .particle:nth-child(3n+1){background:rgba(201,79,124,.32)}
+        @keyframes drift{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1;transform:scale(1)}90%{opacity:1}100%{transform:translateY(-10vh) scale(0);opacity:0}}
+
+        /* ===== CURSOR GLOW ===== */
+        .cursor-glow{position:fixed;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(52,87,196,.06) 0%,transparent 70%);pointer-events:none;z-index:0;transform:translate(-50%,-50%);will-change:left,top}
+        a,button,.wk,.tilt-card{cursor:pointer}
+        @media(pointer:coarse){.cursor-glow{display:none}}
+
+        /* ===== SCROLL PROGRESS ===== */
+        .scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--p),var(--a),var(--rose));z-index:200;width:0;transition:none}
+
+        /* ===== NAV ===== */
+        .nav{position:fixed;inset-inline:0;top:0;z-index:100;padding:1rem 0;transition:background .4s,padding .4s}
+        .nav.scrolled{background:rgba(14,19,23,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:.65rem 0;border-bottom:1px solid var(--bord);box-shadow:0 8px 32px rgba(0,0,0,.2)}
+        .nav .ctr{display:flex;justify-content:space-between;align-items:center}
+        .nav-logo{font-family:'Sora',system-ui,sans-serif;font-size:1.5rem;font-weight:700;text-decoration:none;color:var(--tx);display:flex;align-items:center;gap:.55rem}
+        .nav-logo svg{width:32px;height:32px}
+        .nl{display:flex;align-items:center;gap:2rem;list-style:none}
+        .nl a{color:var(--txd);text-decoration:none;font-size:.9rem;font-weight:500;transition:color var(--t-std)}
+        .nl a:hover{color:var(--a)}
+        .nl .btn{padding:.55rem 1.4rem;font-size:.85rem}
+        .mb{display:none;background:none;border:none;cursor:pointer;width:32px;height:24px;position:relative;z-index:110}
+        .mb span{display:block;width:100%;height:2px;background:var(--tx);border-radius:2px;position:absolute;left:0;transition:var(--t-fast) var(--ease-out)}
+        .mb span:nth-child(1){top:0}.mb span:nth-child(2){top:50%;transform:translateY(-50%)}.mb span:nth-child(3){bottom:0}
+
+        /* ===== HERO ===== */
+        .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:5rem}
+        .pig{position:absolute;will-change:transform;pointer-events:none}
+        .pig-1{width:540px;height:540px;background:rgba(52,87,196,.22);border-radius:58% 42% 61% 39% / 45% 55% 43% 57%;top:-10%;right:-6%;animation:pigFloat 16s ease-in-out infinite}
+        .pig-2{width:460px;height:460px;background:rgba(201,163,60,.18);border-radius:46% 54% 38% 62% / 60% 40% 62% 38%;bottom:-8%;left:-5%;animation:pigFloat 16s ease-in-out infinite 5s}
+        .pig-3{width:320px;height:320px;background:rgba(201,79,124,.16);border-radius:55% 45% 62% 38% / 42% 58% 40% 60%;top:34%;left:40%;animation:pigFloat 16s ease-in-out infinite 10s}
+        @keyframes pigFloat{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(20px,-26px) rotate(6deg)}}
+        .hero-combs{position:absolute;inset:0;pointer-events:none;opacity:.55}
+        .hero-combs::before{content:'';position:absolute;top:22%;left:6%;right:34%;height:1px;background:linear-gradient(90deg,transparent,rgba(201,163,60,.55) 34%,rgba(52,87,196,.4) 62%,transparent);transform:rotate(-4deg)}
+        .hero-combs::after{content:'';position:absolute;bottom:20%;right:4%;left:38%;height:1px;background:linear-gradient(90deg,transparent,rgba(201,79,124,.5) 30%,rgba(52,87,196,.35) 58%,transparent);transform:rotate(3deg)}
+        .hero-content{position:relative;z-index:2;text-align:center;max-width:840px;margin:0 auto}
+        .hero-badge{display:inline-flex;align-items:center;gap:.55rem;padding:.5rem 1.15rem;border-radius:99px;background:var(--surf);border:1px solid var(--bord);font-size:.84rem;color:var(--a);margin-bottom:2rem}
+        .pulse{width:7px;height:7px;background:var(--a);border-radius:50%;animation:pu 2s infinite}
+        @keyframes pu{0%,100%{opacity:1}50%{opacity:.35}}
+        .hero h1{margin-bottom:1.25rem}
+        .hero-desc{font-size:1.1rem;color:var(--txd);max-width:600px;margin:0 auto 2.5rem;line-height:1.85}
+        .hero-cta{margin-bottom:0}
+
+        /* ===== MARBLING PORTAL ===== */
+        .portal-wrap{position:relative;height:300vh}
+        .portal-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;will-change:transform}
+        .portal-ctx{position:absolute;inset:0;z-index:1}
+        .portal-ctx canvas{width:100%;height:100%;display:block}
+        .portal-overlay{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 34%,rgba(14,19,23,.9) 82%)}
+        .portal-content{position:relative;z-index:3;text-align:center;padding:2rem;opacity:0;transform:scale(.9);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);pointer-events:none}
+        .portal-content.visible{opacity:1;transform:scale(1);pointer-events:auto}
+        .portal-content h2{font-size:clamp(2rem,4.5vw,3.4rem);margin-bottom:.75rem}
+        .portal-content p{color:var(--txd);max-width:540px;margin:0 auto 1.5rem;font-size:1.05rem}
+        .portal-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem 1.3rem;border-radius:99px;background:rgba(201,163,60,.12);border:1px solid rgba(201,163,60,.35);font-size:.85rem;font-weight:700;color:var(--a);margin-bottom:1.5rem}
+
+        /* ===== SERVICES ===== */
+        .svc-grid{display:grid;gap:.85rem}
+        .svc{display:grid;grid-template-columns:auto 1fr;gap:1.5rem;padding:1.6rem 1.75rem;align-items:center;border-bottom:1px solid var(--bord)}
+        .svc:last-child{border-bottom:none}
+        .svc-ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(236,231,219,.14)}
+        .si-p{background:rgba(52,87,196,.2)}.si-t{background:rgba(201,163,60,.18)}.si-r{background:rgba(201,79,124,.18)}.si-b{background:rgba(91,127,224,.18)}.si-a{background:rgba(201,163,60,.14)}.si-k{background:rgba(201,79,124,.14)}
+        .svc h3{margin-bottom:.5rem}.svc>p{color:var(--txd);font-size:.94rem;max-width:680px}
+        @media(max-width:640px){.svc{grid-template-columns:1fr;gap:1rem}}
+
+        /* ===== ABOUT ===== */
+        .about{background:var(--bg2)}
+        .ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,5vw,5rem);align-items:center}
+        .ab-vis{position:relative;aspect-ratio:1;max-width:460px;margin:0 auto;border-radius:var(--r);background:radial-gradient(ellipse at 40% 35%,rgba(52,87,196,.25),transparent 55%),radial-gradient(ellipse at 65% 60%,rgba(201,163,60,.22),transparent 50%),radial-gradient(ellipse at 50% 80%,rgba(201,79,124,.16),transparent 55%),var(--bg3);overflow:hidden;border:1px solid var(--bord)}
+        .fc{position:absolute;background:var(--surf);border:1px solid var(--bord);border-radius:16px;padding:1.1rem 1.4rem;will-change:transform;box-shadow:0 12px 34px rgba(0,0,0,.3)}
+        .fc-1{top:8%;left:6%}.fc-2{top:36%;right:4%}.fc-3{bottom:8%;left:16%}
+        .fc-v{font-family:'Sora',system-ui,sans-serif;font-size:1.3rem;font-weight:800;color:var(--a)}.fc-l{font-size:.8rem;color:var(--txd);margin-top:.15rem}
+        .ab-txt h2{margin-bottom:1rem}.ab-txt p{color:var(--txd);margin-bottom:1rem}
+        .ab-chk{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1.75rem}
+        .ac-i{display:flex;align-items:center;gap:.6rem;padding:.65rem .85rem;background:var(--surf);border:1px solid var(--bord);border-radius:12px;font-size:.88rem;font-weight:500}
+        .ac-ic{width:26px;height:26px;border-radius:50%;background:rgba(201,163,60,.14);color:var(--a);display:grid;place-items:center;font-size:.72rem;flex-shrink:0}
+
+        /* ===== PROCESS ===== */
+        .stp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.5rem;counter-reset:step}
+        .stp{padding:2.25rem;text-align:center;counter-increment:step;position:relative}
+        .stp::before{content:counter(step,decimal-leading-zero);display:block;font-family:'Sora',system-ui,sans-serif;font-size:2.9rem;font-weight:800;color:var(--a);margin-bottom:.5rem}
+        .stp h3{margin-bottom:.5rem}.stp p{color:var(--txd);font-size:.92rem}
+
+        /* ===== PORTFOLIO ===== */
+        .wk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1.25rem}
+        .wk{border-radius:var(--r);overflow:hidden;position:relative;aspect-ratio:16/10;cursor:pointer}
+        .wk video{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.8) brightness(.78);transition:filter .6s var(--ease-out),transform .6s var(--ease-out);will-change:filter,transform}
+        .wk:hover video{filter:saturate(1) brightness(1);transform:scale(1.05)}
+        .wk-body{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,19,23,.94) 0%,rgba(14,19,23,.25) 50%,transparent 70%);padding:1.5rem;display:flex;flex-direction:column;justify-content:flex-end;z-index:2}
+        .wk-tag{display:inline-block;padding:.25rem .7rem;background:rgba(201,163,60,.16);border:1px solid rgba(201,163,60,.3);border-radius:99px;font-size:.72rem;color:var(--a);width:fit-content;margin-bottom:.5rem;font-weight:600}
+        .wk h3{font-size:1.15rem;margin-bottom:.3rem}
+        .wk-desc{font-size:.85rem;color:var(--txd)}
+        @media(hover:hover){.wk-desc{opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}.wk:hover .wk-desc{opacity:1;transform:translateY(0)}}
+        .wk-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;width:56px;height:56px;border-radius:50%;background:var(--a);display:grid;place-items:center;cursor:pointer;transition:transform var(--t-std) var(--ease-out),background var(--t-std) var(--ease-out);border:none;color:var(--ink);box-shadow:0 8px 26px rgba(201,163,60,.35)}
+        .wk-play:hover{transform:translate(-50%,-50%) scale(1.12);background:#ddb63f}
+        .wk-play.playing{opacity:0;pointer-events:none}
+
+        /* ===== 3D TILT ===== */
+        .tilt-card{transform-style:preserve-3d;transition:transform var(--t-fast) var(--ease-out);will-change:transform}
+        .wk-grid,.prc-grid,.stp-grid{perspective:1200px}
+        .tilt-card .tilt-inner{transform-style:preserve-3d}
+        .tilt-card .tilt-inner > *:not(.tilt-shine){transform:translateZ(20px)}
+        .tilt-card .tilt-shine{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(236,231,219,.1) 0%,transparent 60%);z-index:10}
+        .tilt-card:hover .tilt-shine{opacity:1}
+        @media(prefers-reduced-motion:reduce){.tilt-card{transition:none !important;transform:none !important}}
+
+        /* ===== TECH CAROUSEL ===== */
+        .tech-sec{background:var(--bg2);overflow:hidden}
+        .tech-carousel-sec{overflow:visible;padding-bottom:0}
+        .tc-carousel{position:relative;max-width:1100px;margin:0 auto;padding:0 3rem}
+        .tc-viewport{overflow:hidden;border-radius:var(--r);position:relative;padding:1rem 0}
+        .tc-track{display:flex;gap:1.5rem;transition:transform .6s var(--ease-out);align-items:center}
+        .tc-slide{min-width:calc(70% - .75rem);flex-shrink:0;aspect-ratio:16/10;position:relative;overflow:hidden;border-radius:var(--r);opacity:.4;transform:scale(.88);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out);cursor:pointer}
+        .tc-slide.active{opacity:1;transform:scale(1);z-index:2}
+        .tc-slide.peek{opacity:.55;transform:scale(.92);z-index:1}
+        .tc-slide img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease-out)}
+        .tc-slide.active:hover img{transform:scale(1.04)}
+        .tc-body{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,19,23,.94) 0%,rgba(14,19,23,.15) 50%,transparent 70%);display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem 2rem;opacity:0;transition:opacity .4s}
+        .tc-slide.active .tc-body{opacity:1}
+        .tc-tag{display:inline-block;padding:.25rem .7rem;background:rgba(201,163,60,.16);border:1px solid rgba(201,163,60,.32);border-radius:99px;font-size:.72rem;color:var(--a);width:fit-content;margin-bottom:.5rem;font-weight:600}
+        .tc-body h3{font-size:1.3rem;margin-bottom:.25rem}
+        .tc-body p{font-size:.9rem;color:var(--txd)}
+        .tc-arrow{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1.5px solid var(--bord);background:rgba(14,19,23,.7);backdrop-filter:blur(8px);color:var(--tx);cursor:pointer;display:grid;place-items:center;z-index:10;transition:border-color var(--t-std),background var(--t-std),transform var(--t-micro)}
+        .tc-arrow:hover{border-color:var(--a);background:rgba(201,163,60,.18)}
+        .tc-prev{left:.5rem}
+        .tc-next{right:.5rem}
+        .tc-arrow:active{transform:translateY(-50%) scale(.9)}
+        .tc-dots{display:flex;justify-content:center;gap:.6rem;padding:1.25rem 0}
+        .tc-dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--bord);background:transparent;cursor:pointer;transition:border-color var(--t-std),background var(--t-std),transform var(--t-std);padding:0}
+        .tc-dot.active{border-color:var(--a);background:var(--a);transform:scale(1.3)}
+        .tc-dot:hover{border-color:var(--pl)}
+        @media(max-width:640px){
+            .tc-carousel{padding:0 2rem}
+            .tc-slide{min-width:calc(80% - .75rem)}
+            .tc-arrow{width:38px;height:38px}
+            .tc-body{padding:1rem 1.2rem}
+        }
+
+        /* ===== PRICING ===== */
+        .prc{background:var(--bg2)}
+        .prc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1.25rem;max-width:1060px;margin:0 auto}
+        .prc-card{padding:2.25rem;text-align:center;position:relative;display:flex;flex-direction:column}
+        .prc-feat{border-color:rgba(201,163,60,.5);background:linear-gradient(180deg,rgba(201,163,60,.07),rgba(52,87,196,.05));box-shadow:0 0 44px rgba(201,163,60,.12)}
+        .prc-bd{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--a);color:var(--ink);padding:.3rem 1.05rem;border-radius:99px;font-size:.76rem;font-weight:800;white-space:nowrap}
+        .prc-nm{font-size:1.15rem;font-weight:700;color:var(--tx);margin-bottom:.35rem}
+        .prc-vl{font-family:'Sora',system-ui,sans-serif;font-size:clamp(1.3rem,2vw,1.7rem);font-weight:800;color:var(--a);margin-bottom:.25rem}
+        .prc-ds{color:var(--txd);font-size:.9rem;margin-bottom:1.5rem}
+        .prc-ls{list-style:none;text-align:left;margin-bottom:1.75rem}
+        .prc-ls li{padding:.55rem 0;border-bottom:1px solid var(--bord);font-size:.92rem;display:flex;align-items:center;gap:.6rem}
+        .prc-ls li::before{content:'\2713';color:var(--a);font-weight:800}
+        .prc-card .btn{width:100%;justify-content:center;margin-top:auto}
+
+        /* ===== SCOPE CALCULATOR ===== */
+        .calc{background:var(--bg2)}
+        .calc-wrap{max-width:820px;margin:0 auto}
+        .calc-step{margin-bottom:2.25rem}
+        .calc-step-title{font-size:.86rem;font-weight:800;letter-spacing:.05em;color:var(--a);text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
+        .calc-step-title span{background:rgba(201,163,60,.14);width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;font-size:.74rem;font-weight:800;color:var(--a);flex-shrink:0}
+        .calc-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.75rem}
+        .calc-opt{position:relative;padding:1.1rem 1.2rem;background:var(--surf);border:1.5px solid var(--bord);border-radius:14px;cursor:pointer;transition:border-color var(--t-std) var(--ease-out),box-shadow var(--t-std) var(--ease-out),background var(--t-std) var(--ease-out);text-align:center}
+        .calc-opt:hover{border-color:rgba(201,163,60,.4)}
+        .calc-opt.active{border-color:var(--a);background:rgba(201,163,60,.07);box-shadow:0 0 24px rgba(201,163,60,.1)}
+        .calc-opt input{position:absolute;opacity:0;width:1px;height:1px;margin:-1px;pointer-events:none}
+        .calc-opt:focus-within{border-color:var(--a);box-shadow:0 0 0 3px rgba(201,163,60,.2)}
+        .calc-opt-icon{margin-bottom:.45rem;display:flex;justify-content:center}
+        .calc-opt-icon svg{width:26px;height:26px}
+        .calc-opt-name{font-weight:700;font-size:.92rem;margin-bottom:.3rem}
+        .calc-opt-price{display:flex;justify-content:center}
+        .wbar{display:inline-block;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--a),var(--rose));opacity:.85}
+        .calc-feats{display:grid;grid-template-columns:1fr;gap:0}
+        .calc-feat{display:flex;align-items:center;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--bord);cursor:pointer;transition:background var(--t-fast) var(--ease-out)}
+        .calc-feat:last-child{border-bottom:none}
+        .calc-feat:hover{background:rgba(236,231,219,.02)}
+        .calc-feat input{position:absolute;opacity:0;width:1px;height:1px;margin:-1px;pointer-events:none}
+        .calc-feat:focus-within .calc-feat-check{border-color:var(--a);box-shadow:0 0 0 3px rgba(201,163,60,.2)}
+        .calc-feat-check{width:22px;height:22px;border-radius:7px;border:2px solid var(--bord);display:grid;place-items:center;flex-shrink:0;transition:border-color var(--t-std),background var(--t-std);font-size:.7rem;color:transparent}
+        .calc-feat input:checked ~ .calc-feat-check{border-color:var(--a);background:var(--a);color:var(--ink)}
+        .calc-feat-name{flex:1;font-weight:600;font-size:.92rem}
+        .calc-feat-price{display:flex;justify-content:flex-end}
+        .calc-summary{background:var(--paper);color:var(--ink);border-radius:var(--r);padding:2rem;margin-top:2.5rem;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+        .calc-sum-title{font-size:1rem;font-weight:800;margin-bottom:1.25rem;display:flex;align-items:center;gap:.5rem;color:var(--ink)}
+        .calc-sum-title::before{content:'';width:18px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--p),var(--a),var(--rose))}
+        .calc-sum-items{margin-bottom:1.25rem}
+        .calc-sum-row{display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;font-size:.92rem;border-bottom:1px solid rgba(29,23,16,.14);color:var(--ink)}
+        .calc-sum-row:last-child{border-bottom:none}
+        .calc-sum-row .name{color:rgba(29,23,16,.74);display:flex;align-items:center;gap:.5rem}
+        .calc-sum-row .name .dot{width:6px;height:6px;border-radius:50%;background:var(--a);flex-shrink:0}
+        .calc-sum-row .price{font-weight:700;color:var(--ink)}
+        .calc-sum-divider{height:1px;background:rgba(29,23,16,.14);margin:.5rem 0}
+        .calc-sum-total{display:flex;justify-content:space-between;align-items:center;padding-top:.75rem;font-size:1.05rem;color:var(--ink)}
+        .calc-sum-total .label{font-weight:800}
+        .calc-sum-total .amount{font-family:'Sora',system-ui,sans-serif;font-weight:800;font-size:1.5rem;color:var(--p)}
+        .calc-scale{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:1rem 0 .4rem}
+        .calc-scale i{height:10px;border-radius:99px;background:rgba(29,23,16,.12)}
+        .calc-scale i.on{background:linear-gradient(90deg,var(--p),var(--a));background-color:var(--a)}
+        .calc-sum-note{text-align:center;font-size:.82rem;color:rgba(29,23,16,.62);margin-top:.75rem}
+        .calc-cta{display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap}
+        .calc-cta .btn{flex:1;justify-content:center;min-width:200px}
+        @media(max-width:480px){.calc-opts{grid-template-columns:1fr 1fr}.calc-cta{flex-direction:column}}
+
+        /* ===== FAQ ===== */
+        .faq-l{max-width:720px;margin:0 auto}
+        .faq-c{margin-top:2rem}
+        .faq-c h4{font-size:.88rem;font-weight:800;letter-spacing:.04em;color:var(--a);margin:2rem 0 .75rem;padding-bottom:.5rem;border-bottom:1px solid var(--bord)}
+        .faq-c:first-child h4{margin-top:0}
+        .faq-i{border-bottom:1px solid var(--bord)}
+        .faq-q{width:100%;background:none;border:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;font-family:inherit;font-size:1rem;font-weight:600;color:var(--tx);text-align:left}
+        .faq-q .aw{transition:transform var(--t-std) var(--ease-out);font-size:.85rem;color:var(--a);flex-shrink:0;margin-right:1rem}
+        .faq-i.open .faq-q .aw{transform:rotate(180deg)}
+        .faq-a{max-height:0;overflow:hidden;transition:max-height .4s var(--ease-out),padding .35s var(--ease-out)}
+        .faq-i.open .faq-a{max-height:400px;padding-bottom:1.25rem}
+        .faq-a p{color:var(--txd);font-size:.92rem;line-height:1.85}
+
+        /* ===== CONTACT ===== */
+        .ct-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,4vw,3.5rem);align-items:start}
+        .ct-info h2{margin-bottom:.75rem}
+        .ct-info>p{color:var(--txd);margin-bottom:2rem}
+        .ci-ls{display:flex;flex-direction:column;gap:1rem}
+        .ci-r{display:flex;align-items:center;gap:.85rem}
+        .ci-ic{width:46px;height:46px;border-radius:50%;flex-shrink:0;background:rgba(52,87,196,.16);display:grid;place-items:center;color:#5b7fe0}
+        .ci-lb{font-size:.78rem;color:var(--txd)}.ci-vl{font-weight:700;font-size:.94rem}.ci-vl a{color:var(--tx);text-decoration:none}
+        .ct-fm{background:var(--paper);color:var(--ink);border-radius:var(--r);padding:2.25rem;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+        .fr{margin-bottom:1rem}
+        .fr label{display:block;font-size:.84rem;font-weight:700;color:rgba(29,23,16,.78);margin-bottom:.4rem}
+        .fr input,.fr textarea,.fr select{width:100%;padding:.85rem 1rem;background:var(--paper2);border:1px solid rgba(29,23,16,.22);border-radius:12px;font-family:inherit;font-size:.94rem;color:var(--ink);outline:none;transition:border-color var(--t-std) var(--ease-out),box-shadow var(--t-std) var(--ease-out)}
+        .fr input::placeholder,.fr textarea::placeholder{color:rgba(29,23,16,.42)}
+        .fr input:focus,.fr textarea:focus,.fr select:focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(201,163,60,.18)}
+        .fr textarea{resize:vertical;min-height:110px}
+        .fr .error{color:#b3261e;font-size:.78rem;margin-top:.3rem;display:none}
+        .fr.invalid input,.fr.invalid textarea{border-color:#b3261e}
+        .fr.invalid .error{display:block}
+        .ct-fm .btn{width:100%;justify-content:center}
+        .form-status{padding:.75rem 1rem;border-radius:12px;font-size:.88rem;font-weight:700;margin-top:1rem;display:none}
+        .form-status.success{display:block;background:rgba(201,163,60,.16);color:#7a5b00;border:1px solid rgba(201,163,60,.4)}
+        .form-status.error-msg{display:block;background:#f6d9d5;color:#b3261e;border:1px solid #e5a99f}
+
+        /* ===== CTA ===== */
+        .cta{text-align:center;position:relative;overflow:hidden;border-top:1px solid var(--bord);border-bottom:1px solid var(--bord);background:radial-gradient(ellipse at 20% 20%,rgba(52,87,196,.16),transparent 55%),radial-gradient(ellipse at 80% 70%,rgba(201,163,60,.14),transparent 50%),var(--bg2)}
+        .cta h2{margin-bottom:.75rem}
+        .cta p{color:var(--txd);max-width:500px;margin:0 auto 2rem;font-size:1.05rem}
+
+        /* ===== FOOTER ===== */
+        .ft{background:var(--bg2);border-top:1px solid var(--bord);padding:3.5rem 0 1.5rem}
+        .ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2.5rem}
+        .ft-br p{color:var(--txd);font-size:.88rem;line-height:1.8;margin-top:.75rem}
+        .ft-col h4{font-size:.9rem;font-weight:700;margin-bottom:1rem}
+        .ft-col ul{list-style:none}.ft-col li{margin-bottom:.55rem}
+        .ft-col a{color:var(--txd);text-decoration:none;font-size:.88rem;transition:color var(--t-std)}
+        .ft-col a:hover{color:var(--a)}
+        .ft-bot{padding-top:1.5rem;border-top:1px solid var(--bord);display:flex;justify-content:space-between;align-items:center;color:var(--txd);font-size:.82rem}
+
+        /* ===== LANGUAGE TOGGLE ===== */
+        .lang-toggle{display:flex;align-items:center;background:rgba(236,231,219,.06);border:1px solid var(--bord);border-radius:99px;padding:2px;gap:0;cursor:pointer;font-size:.78rem;font-weight:700;user-select:none}
+        .lang-toggle button{padding:.4rem .85rem;border-radius:99px;border:none;background:transparent;color:var(--txd);cursor:pointer;font-family:inherit;font-size:.78rem;font-weight:700;transition:background var(--t-std),color var(--t-std),box-shadow var(--t-std)}
+        .lang-toggle button.active{background:var(--a);color:var(--ink);box-shadow:0 2px 12px rgba(201,163,60,.3)}
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:900px){
+            .nl{display:none}.mb{display:block}
+            .nl.active{display:flex;flex-direction:column;position:fixed;inset:0;z-index:105;background:rgba(14,19,23,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);justify-content:center;align-items:center;gap:2rem}
+            .nl.active a{font-size:1.2rem}
+            .ab-grid{grid-template-columns:1fr}.ab-vis{display:none}
+            .ct-grid{grid-template-columns:1fr}
+            .ft-grid{grid-template-columns:1fr 1fr}
+        }
+        @media(max-width:600px){
+            .ft-grid{grid-template-columns:1fr}
+            .ft-bot{flex-direction:column;gap:.4rem;text-align:center}
+            .ab-chk{grid-template-columns:1fr}
+            .stp-grid{grid-template-columns:1fr}
+            .portal-wrap{height:220vh}
+            .portal-content{padding:1rem}
+        }
+        @media(prefers-reduced-motion:reduce){
+            *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto}
+            .tilt-card{transform:none !important}
+            .portal-content{opacity:1 !important;transform:none !important;pointer-events:auto !important}
+            .pig{animation:none !important}
+        }
+        @supports not (backdrop-filter:blur(1px)){
+            .nav.scrolled{background:rgba(14,19,23,.96)}
+            .nl.active{background:rgba(14,19,23,.99)}
+            .card{background:rgba(14,19,23,.85)}
+            .fc,.hero-badge{background:rgba(14,19,23,.85)}
+        }
+
+        /* ===== RTL / ARABIC ===== */
+        html[dir="rtl"]{direction:rtl;text-align:right}
+        html[dir="rtl"] body{direction:rtl;text-align:right}
+        html[dir="rtl"] .ctr{direction:rtl}
+        html[dir="rtl"] .nl{flex-direction:row-reverse}
+        html[dir="rtl"] .nav .ctr{direction:rtl}
+        html[dir="rtl"] .hero-content{text-align:right}
+        html[dir="rtl"] .sh{text-align:center}
+        html[dir="rtl"] .ab-chk{direction:rtl}
+        html[dir="rtl"] .ac-i{flex-direction:row-reverse}
+        html[dir="rtl"] .ac-ic{margin-right:0;margin-left:.6rem}
+        html[dir="rtl"] .prc-ls li{flex-direction:row-reverse}
+        html[dir="rtl"] .prc-ls li::before{margin-right:0;margin-left:auto}
+        html[dir="rtl"] .ci-r{flex-direction:row-reverse}
+        html[dir="rtl"] .calc-feat{flex-direction:row-reverse}
+        html[dir="rtl"] .calc-feat-check{margin-right:0;margin-left:auto}
+        html[dir="rtl"] .ft-grid{direction:rtl;text-align:right}
+        html[dir="rtl"] .ft-bot{flex-direction:row-reverse}
+        html[dir="rtl"] .wk-body{direction:rtl}
+        html[dir="rtl"] .faq-q{text-align:right;flex-direction:row-reverse}
+        html[dir="rtl"] .faq-q .aw{margin-right:0;margin-left:1rem}
+        html[dir="rtl"] .calc-step-title{flex-direction:row-reverse}
+        html[dir="rtl"] .calc-sum-row{flex-direction:row-reverse}
+        html[dir="rtl"] .calc-sum-total{flex-direction:row-reverse}
+        html[dir="rtl"] .calc-sum-title{flex-direction:row-reverse}
+        html[dir="rtl"] .calc-sum-title::before{margin-right:0;margin-left:.5rem}
+        html[dir="rtl"] .prc-feat .prc-bd{left:auto;right:50%;transform:translateX(50%)}
+        html[dir="rtl"] .fc-1{left:auto;right:6%}
+        html[dir="rtl"] .fc-2{right:auto;left:4%}
+        html[dir="rtl"] .fc-3{left:auto;right:16%}
+        body.ar-lang{font-family:'Cairo',system-ui,sans-serif}
+        body.ar-lang h1,body.ar-lang h2,body.ar-lang h3,body.ar-lang h4{font-family:'Cairo',system-ui,sans-serif}
+    </style>
+</head>
+<body>
+<!--
+    THESIS: A marbling studio. One idea, one drop, one lift — every launch is a single contact between a finished sheet and the paper. Refuses the near-black + neon + gradient-blend agency template; pigment displaces, it never mixes.
+    OWN-WORLD: A deep ink-green bath (#0e1317) with separated luminous pigments — ultramarine #3457c4, gold #c9a33c, rose #c94f7c, cream ink #ece7db. Hard-edged pigment fields, comb hairlines, and cream paper surfaces (forms, calculator sheet) floating above the bath. Gold is the live pigment and every CTA; Sora/Manrope for Latin, Cairo for Arabic.
+    STORY: The visitor understands Nextra is a studio that turns one idea into one shipped product, believes the price is agreed before any work, and acts by lifting their idea — the contact form is the sheet being pulled from the bath.
+    FIRST VIEWPORT: Deep bath with three pigment fields (ultramarine top-right, gold bottom-left, rose center) and two comb hairlines. A gold drop mark with an N cut through it, badge "One idea, one launch", headline "One idea. / One lift to launch.", one gold CTA. No stats.
+    FORM: Persuade landing; the comb is scroll + pointer driven in the marbling portal (canvas fluid-displacement); scope calculator scored on a 10-point scale, priced only via consultation. Seed: ed1f7e88.
+    FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md.
+-->
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="cursor-glow" id="cg" aria-hidden="true"></div>
+<div class="particles" id="particles" aria-hidden="true"></div>
+
+<!-- ===== NAV ===== -->
+<nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <div class="ctr">
+        <a href="#home" class="nav-logo" aria-label="Nextra">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20 2C29 12 33 19 33 25.5a13 13 0 0 1-26 0C7 19 11 12 20 2Z" fill="#c9a33c"/><path d="M20 2C29 12 33 19 33 25.5a13 13 0 0 1-26 0C7 19 11 12 20 2Z" stroke="#f4eddc" stroke-opacity=".45" stroke-width="1"/><path d="M14 27V13l7 6 7-6v14" stroke="#0e1317" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Nextra<span style="color:var(--a)">.</span>
+        </a>
+        <ul class="nl" id="nl">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#portfolio">Work</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><div class="lang-toggle" id="langToggle" role="group" aria-label="Language"><button class="active" data-lang="en">EN</button><button data-lang="ar">AR</button></div></li>
+            <li><a href="#contact" class="btn bf">Get in Touch</a></li>
+        </ul>
+        <button class="mb" id="mb" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+    <div class="pig pig-1" aria-hidden="true"></div>
+    <div class="pig pig-2" aria-hidden="true"></div>
+    <div class="pig pig-3" aria-hidden="true"></div>
+    <div class="hero-combs" aria-hidden="true"></div>
+    <div class="ctr">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="pulse" aria-hidden="true"></span>
+                One idea, one launch
+            </div>
+            <h1>One idea.<br><span class="gt">One lift to launch.</span></h1>
+            <p class="hero-desc">Nextra turns a single idea into a finished product — planning, building, and launching it under one roof, at a price you agree on before we start.</p>
+            <div class="hero-cta">
+                <a href="#contact" class="btn bf">Lift Your Idea</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== MARBLING PORTAL ===== -->
+<div class="portal-wrap" id="portal">
+    <div class="portal-sticky">
+        <div class="portal-ctx"><canvas id="portalCanvas"></canvas></div>
+        <div class="portal-overlay"></div>
+        <div class="portal-content" id="portalContent">
+            <div class="portal-badge">The Final Comb</div>
+            <h2>Every launch is a <span class="gt">single lift.</span></h2>
+            <p>Scroll through the studio. Each pass of the comb pulls your sheet closer to the paper — the final contact is the launch. Drag across the bath and disturb the pigment yourself.</p>
+            <a href="#contact" class="btn bf">Lift Your Project</a>
+        </div>
+    </div>
+</div>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+    <div class="ctr">
+        <div class="sh">
+            <h2>Six crafts, <span class="gt">one studio</span></h2>
+            <p>Every service is a pigment in the same bath — they displace each other, never dilute.</p>
+        </div>
+        <div class="svc-grid">
+            <article class="svc"><div class="svc-ic si-p" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5b7fe0" stroke-width="2" stroke-linecap="round"><path d="M12 2a4 4 0 0 1 4 4c0 1.95-1.4 3.57-3.25 3.92L12 22"/><path d="M12 2a4 4 0 0 0-4 4c0 1.95 1.4 3.57 3.25 3.92"/></svg></div><div><h3>Artificial Intelligence</h3><p>Custom AI for process automation, data analysis, and faster, better-informed decisions.</p></div></article>
+            <article class="svc"><div class="svc-ic si-t" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9a33c" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><div><h3>Web Development</h3><p>Fast, responsive sites that build your identity and turn visitors into customers.</p></div></article>
+            <article class="svc"><div class="svc-ic si-r" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c94f7c" stroke-width="2" stroke-linecap="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div><div><h3>Accounting Software</h3><p>Invoices, inventory, and financial reports managed from one clear interface.</p></div></article>
+            <article class="svc"><div class="svc-ic si-b" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5b7fe0" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="7"/><circle cx="12" cy="18" r="1"/></svg></div><div><h3>Mobile Apps</h3><p>iOS and Android apps with a native feel and performance that matches.</p></div></article>
+            <article class="svc"><div class="svc-ic si-a" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9a33c" stroke-width="2" stroke-linecap="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/></svg></div><div><h3>Cloud Computing</h3><p>Secure, scalable infrastructure that keeps your business running and growing.</p></div></article>
+            <article class="svc"><div class="svc-ic si-k" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c94f7c" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div><h3>Cybersecurity</h3><p>Data and systems protected with current protocols and layered defenses.</p></div></article>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="about">
+    <div class="ctr">
+        <div class="ab-grid">
+            <div class="ab-vis" aria-hidden="true">
+                <div class="fc fc-1"><div class="fc-v">Plan</div><div class="fc-l">Scope agreed in writing</div></div>
+                <div class="fc fc-2"><div class="fc-v">Build</div><div class="fc-l">One dedicated team</div></div>
+                <div class="fc fc-3"><div class="fc-v">Launch</div><div class="fc-l">You own everything</div></div>
+            </div>
+            <div class="ab-txt">
+                <h2>The studio behind <span class="gt">the sheet</span></h2>
+                <p>Nextra is a technology studio. We plan, design, build, and launch software for growing businesses — teams that treat every release like a one-off, and want a partner who does the same.</p>
+                <p>We work in Arabic and English, across the Arab world and beyond, with one dedicated team from your first call to your launch.</p>
+                <div class="ab-chk">
+                    <div class="ac-i"><span class="ac-ic">&#10003;</span> One team, end to end</div>
+                    <div class="ac-i"><span class="ac-ic">&#10003;</span> Scope agreed in writing</div>
+                    <div class="ac-i"><span class="ac-ic">&#10003;</span> You own the code</div>
+                    <div class="ac-i"><span class="ac-ic">&#10003;</span> Arabic and English, natively</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PORTFOLIO (PREVIEWS) ===== -->
+<section id="portfolio">
+    <div class="ctr">
+        <div class="sh">
+            <h2>What the sheet <span class="gt">becomes</span></h2>
+            <p>Interface previews of the platforms we build — click to play.</p>
+        </div>
+        <div class="wk-grid">
+            <div class="wk tilt-card" data-video="https://cdn.pixabay.com/video/2020/02/15/32599-392634348_large.mp4"><div class="tilt-shine"></div><div class="tilt-inner">
+                <video muted loop playsinline preload="none"></video>
+                <button class="wk-play" aria-label="Play video"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                <div class="wk-body">
+                    <span class="wk-tag">Artificial Intelligence</span>
+                    <h3>Analytics Console</h3>
+                    <p class="wk-desc">A live analytics interface — dashboards, filters, and alerts for business data.</p>
+                </div>
+            </div></div>
+            <div class="wk tilt-card" data-video="https://cdn.pixabay.com/video/2016/09/05/4758-182089708_large.mp4"><div class="tilt-shine"></div><div class="tilt-inner">
+                <video muted loop playsinline preload="none"></video>
+                <button class="wk-play" aria-label="Play video"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                <div class="wk-body">
+                    <span class="wk-tag">Web Development</span>
+                    <h3>Storefront</h3>
+                    <p class="wk-desc">An e-commerce storefront — catalogue, cart, and checkout in one flow.</p>
+                </div>
+            </div></div>
+            <div class="wk tilt-card" data-video="https://cdn.pixabay.com/video/2019/06/22/24734-344481408_large.mp4"><div class="tilt-shine"></div><div class="tilt-inner">
+                <video muted loop playsinline preload="none"></video>
+                <button class="wk-play" aria-label="Play video"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                <div class="wk-body">
+                    <span class="wk-tag">Software</span>
+                    <h3>Ledger</h3>
+                    <p class="wk-desc">An accounting workspace — invoices, inventory, and reports at a glance.</p>
+                </div>
+            </div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TECH CAROUSEL ===== -->
+<section class="tech-sec tech-carousel-sec" id="techScroll">
+    <div class="ctr">
+        <div class="sh">
+            <h2>Tools we <span class="gt">work in</span></h2>
+        </div>
+    </div>
+    <div class="tc-carousel">
+        <button class="tc-arrow tc-prev" id="tcPrev" aria-label="Previous"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="tc-viewport" id="tcViewport">
+            <div class="tc-track" id="tcTrack">
+                <div class="tc-slide"><img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&q=80" alt="React" loading="lazy"><div class="tc-body"><span class="tc-tag">Frontend</span><h3>React</h3><p>Modern UI library for building interactive interfaces with component-based architecture.</p></div></div>
+                <div class="tc-slide"><img src="https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=800&q=80" alt="Python" loading="lazy"><div class="tc-body"><span class="tc-tag">Backend</span><h3>Python & Django</h3><p>Powerful backend frameworks for data-intensive applications and AI systems.</p></div></div>
+                <div class="tc-slide"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80" alt="Cloud" loading="lazy"><div class="tc-body"><span class="tc-tag">Infrastructure</span><h3>AWS & Cloud</h3><p>Scalable cloud infrastructure with auto-scaling, CDN, and serverless architecture.</p></div></div>
+                <div class="tc-slide"><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80" alt="AI" loading="lazy"><div class="tc-body"><span class="tc-tag">Intelligence</span><h3>TensorFlow & AI</h3><p>Deep learning frameworks for building custom neural networks and predictive models.</p></div></div>
+                <div class="tc-slide"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80" alt="DevOps" loading="lazy"><div class="tc-body"><span class="tc-tag">DevOps</span><h3>Docker & CI/CD</h3><p>Containerized deployments with automated testing and continuous integration pipelines.</p></div></div>
+                <div class="tc-slide"><img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=800&q=80" alt="Mobile" loading="lazy"><div class="tc-body"><span class="tc-tag">Mobile</span><h3>React Native</h3><p>Cross-platform mobile development with native performance and shared codebase.</p></div></div>
+                <div class="tc-slide"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80" alt="Data" loading="lazy"><div class="tc-body"><span class="tc-tag">Database</span><h3>PostgreSQL & Redis</h3><p>Robust data storage with caching layers for high-performance applications.</p></div></div>
+                <div class="tc-slide"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80" alt="Analytics" loading="lazy"><div class="tc-body"><span class="tc-tag">Analytics</span><h3>Real-time Analytics</h3><p>Live dashboards and data visualization for actionable business intelligence.</p></div></div>
+            </div>
+        </div>
+        <button class="tc-arrow tc-next" id="tcNext" aria-label="Next"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+    <div class="tc-dots" id="tcDots"></div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section id="process">
+    <div class="ctr">
+        <div class="sh">
+            <h2>Three passes, <span class="gt">one sheet</span></h2>
+            <p>A simple, transparent process — the price is on the table before the first line of code.</p>
+        </div>
+        <div class="stp-grid">
+            <article class="card stp tilt-card"><div class="tilt-shine"></div><div class="tilt-inner"><h3>Listen</h3><p>A free consultation. We map the idea, the users, and the budget — then put the scope in writing.</p></div></article>
+            <article class="card stp tilt-card"><div class="tilt-shine"></div><div class="tilt-inner"><h3>Build</h3><p>One dedicated team designs, builds, and reviews with you at every pass of the comb.</p></div></article>
+            <article class="card stp tilt-card"><div class="tilt-shine"></div><div class="tilt-inner"><h3>Lift</h3><p>Launch and support. You own the code, the design, and the content from day one.</p></div></article>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="prc" id="pricing">
+    <div class="ctr">
+        <div class="sh">
+            <h2>Pricing, <span class="gt">made honest</span></h2>
+            <p>No hidden fees, no surprise invoices — the price is agreed before the first line of code.</p>
+        </div>
+        <div class="prc-grid">
+            <article class="card prc-card tilt-card"><div class="tilt-shine"></div><div class="tilt-inner">
+                <div class="prc-nm">Landing & Sites</div>
+                <div class="prc-vl">Fixed price</div>
+                <div class="prc-ds">One page to one product — a clear scope, one fixed price</div>
+                <ul class="prc-ls"><li>Professional landing page</li><li>Responsive design</li><li>Simple admin</li><li>3 months support</li><li>Free SSL certificate</li></ul>
+                <a href="#contact" class="btn bg">Request a quote</a>
+            </div></article>
+            <article class="card prc-card prc-feat tilt-card"><div class="tilt-shine"></div><div class="tilt-inner">
+                <span class="prc-bd">Most chosen</span>
+                <div class="prc-nm">Platforms & Stores</div>
+                <div class="prc-vl">Milestone payments</div>
+                <div class="prc-ds">Websites, stores, and systems — paid per approved milestone</div>
+                <ul class="prc-ls"><li>Full website + e-commerce</li><li>Content management</li><li>Payment integration</li><li>Advanced dashboard</li><li>1 year support</li><li>SEO foundations</li></ul>
+                <a href="#contact" class="btn bf">Request a quote</a>
+            </div></article>
+            <article class="card prc-card tilt-card"><div class="tilt-shine"></div><div class="tilt-inner">
+                <div class="prc-nm">Systems & AI</div>
+                <div class="prc-vl">Custom scope</div>
+                <div class="prc-ds">Deep integrations, AI, and automation — scoped together with you</div>
+                <ul class="prc-ls"><li>100% custom development</li><li>Integrated AI</li><li>CRM systems</li><li>Open APIs</li><li>Dedicated support</li><li>Project manager</li></ul>
+                <a href="#contact" class="btn bg">Contact us</a>
+            </div></article>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SCOPE CALCULATOR ===== -->
+<section class="calc" id="calculator">
+    <div class="ctr">
+        <div class="sh">
+            <h2>Scope your project, <span class="gt">see the weight</span></h2>
+            <p>Select what you need — the studio sizes it on a 10-point scale. Exact pricing comes from a free consultation.</p>
+        </div>
+        <div class="calc-wrap">
+
+            <div class="calc-step">
+                <div class="calc-step-title"><span>1</span> Project Type</div>
+                <div class="calc-opts" id="calcType">
+                    <label class="calc-opt active"><input type="radio" name="ptype" value="2" checked><div class="calc-opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a33c" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div><div class="calc-opt-name">Website</div><div class="calc-opt-price"><span class="wbar" style="width:22%"></span></div></label>
+                    <label class="calc-opt"><input type="radio" name="ptype" value="4"><div class="calc-opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a33c" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><div class="calc-opt-name">Mobile App</div><div class="calc-opt-price"><span class="wbar" style="width:44%"></span></div></label>
+                    <label class="calc-opt"><input type="radio" name="ptype" value="6"><div class="calc-opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a33c" stroke-width="2" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div><div class="calc-opt-name">E-Commerce</div><div class="calc-opt-price"><span class="wbar" style="width:66%"></span></div></label>
+                    <label class="calc-opt"><input type="radio" name="ptype" value="9"><div class="calc-opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a33c" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></svg></div><div class="calc-opt-name">Custom System</div><div class="calc-opt-price"><span class="wbar" style="width:96%"></span></div></label>
+                </div>
+            </div>
+
+            <div class="calc-step">
+                <div class="calc-step-title"><span>2</span> Features &amp; Add-ons</div>
+                <div class="calc-feats" id="calcFeats">
+                    <label class="calc-feat"><input type="checkbox" value="6"><span class="calc-feat-check">&#10003;</span><span class="calc-feat-name">AI Integration</span><span class="calc-feat-price"><span class="wbar" style="width:60%"></span></span></label>
+                    <label class="calc-feat"><input type="checkbox" value="3"><span class="calc-feat-check">&#10003;</span><span class="calc-feat-name">Payment Gateway</span><span class="calc-feat-price"><span class="wbar" style="width:30%"></span></span></label>
+                    <label class="calc-feat"><input type="checkbox" value="5"><span class="calc-feat-check">&#10003;</span><span class="calc-feat-name">CRM System</span><span class="calc-feat-price"><span class="wbar" style="width:50%"></span></span></label>
+                    <label class="calc-feat"><input type="checkbox" value="2"><span class="calc-feat-check">&#10003;</span><span class="calc-feat-name">SEO Optimization</span><span class="calc-feat-price"><span class="wbar" style="width:20%"></span></span></label>
+                    <label class="calc-feat"><input type="checkbox" value="3"><span class="calc-feat-check">&#10003;</span><span class="calc-feat-name">Multi-language</span><span class="calc-feat-price"><span class="wbar" style="width:30%"></span></span></label>
+                    <label class="calc-feat"><input type="checkbox" value="2"><span class="calc-feat-check">&#10003;</span><span class="calc-feat-name">Admin Dashboard</span><span class="calc-feat-price"><span class="wbar" style="width:20%"></span></span></label>
+                    <label class="calc-feat"><input type="checkbox" value="4"><span class="calc-feat-check">&#10003;</span><span class="calc-feat-name">API Integration</span><span class="calc-feat-price"><span class="wbar" style="width:40%"></span></span></label>
+                    <label class="calc-feat"><input type="checkbox" value="1"><span class="calc-feat-check">&#10003;</span><span class="calc-feat-name">Analytics Dashboard</span><span class="calc-feat-price"><span class="wbar" style="width:10%"></span></span></label>
+                </div>
+            </div>
+
+            <div class="calc-step">
+                <div class="calc-step-title"><span>3</span> Support Plan</div>
+                <div class="calc-opts" id="calcSupport">
+                    <label class="calc-opt active"><input type="radio" name="psupport" value="0" checked><div class="calc-opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a33c" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></div><div class="calc-opt-name">3 Months</div><div class="calc-opt-price"></div></label>
+                    <label class="calc-opt"><input type="radio" name="psupport" value="1"><div class="calc-opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a33c" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></div><div class="calc-opt-name">6 Months</div><div class="calc-opt-price"><span class="wbar" style="width:14%"></span></div></label>
+                    <label class="calc-opt"><input type="radio" name="psupport" value="2"><div class="calc-opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a33c" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></div><div class="calc-opt-name">1 Year</div><div class="calc-opt-price"><span class="wbar" style="width:22%"></span></div></label>
+                </div>
+            </div>
+
+            <div class="calc-summary" id="calcSummary">
+                <div class="calc-sum-title">Your Selection</div>
+                <div class="calc-sum-items" id="calcItems"></div>
+                <div class="calc-sum-divider"></div>
+                <div class="calc-sum-total"><span class="label">Scope score</span><span class="amount" id="calcTotal">1</span></div>
+                <div class="calc-scale" id="calcScale" aria-hidden="true"></div>
+                <p class="calc-sum-note" id="calcNote">Scope 1/10 — exact price after a free consultation, no commitment.</p>
+                <div class="calc-cta">
+                    <a href="#contact" class="btn bf" id="calcQuoteBtn">Get a Scoped Quote</a>
+                    <a href="#pricing" class="btn bg">How pricing works</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq">
+    <div class="ctr">
+        <div class="sh">
+            <h2>Straight <span class="gt">answers</span></h2>
+        </div>
+        <div class="faq-l">
+            <div class="faq-c">
+                <h4>Pricing &amp; Payment</h4>
+                <div class="faq-i"><button class="faq-q" aria-expanded="false">Is the displayed price final, or are there hidden costs?<span class="aw" aria-hidden="true">&#9660;</span></button><div class="faq-a"><p>The price quoted covers everything outlined in the proposal — design, development, testing, and launch. Hosting, domain renewal, and ongoing maintenance are separate recurring costs we disclose upfront. No surprise invoices, ever.</p></div></div>
+                <div class="faq-i"><button class="faq-q" aria-expanded="false">What happens if the project exceeds the agreed budget?<span class="aw" aria-hidden="true">&#9660;</span></button><div class="faq-a"><p>We work with a fixed-price model based on a detailed scope document. If you request additional features beyond the original scope, we provide a transparent change order with pricing before any extra work begins. You stay in control.</p></div></div>
+                <div class="faq-i"><button class="faq-q" aria-expanded="false">Is there a money-back guarantee?<span class="aw" aria-hidden="true">&#9660;</span></button><div class="faq-a"><p>We offer milestone-based payments, so you only pay as each phase is completed and approved. If you're not satisfied after the discovery phase, you can walk away having paid only for work completed up to that point.</p></div></div>
+                <div class="faq-i"><button class="faq-q" aria-expanded="false">Do you support installment payments?<span class="aw" aria-hidden="true">&#9660;</span></button><div class="faq-a"><p>Yes, we offer flexible payment options including payments in installments during project milestones — typically 30% upfront, 40% at mid-point, and 30% at launch.</p></div></div>
+            </div>
+
+            <div class="faq-c">
+                <h4>Ownership &amp; Technical</h4>
+                <div class="faq-i"><button class="faq-q" aria-expanded="false">Do I own the final website and source code?<span class="aw" aria-hidden="true">&#9660;</span></button><div class="faq-a"><p>Yes, 100%. Once final payment is made, you receive full ownership of the code, design files, and content — with no ongoing dependency on us. We never lock clients into proprietary platforms.</p></div></div>
+                <div class="faq-i"><button class="faq-q" aria-expanded="false">What technologies do you use and why?<span class="aw" aria-hidden="true">&#9660;</span></button><div class="faq-a"><p>We choose technologies based on your needs — not trends. For fast, scalable websites we use modern HTML/CSS/JS or frameworks like Next.js. For apps, we use React Native or Flutter. For enterprise systems, we recommend proven stacks. Every choice comes with a clear rationale.</p></div></div>
+                <div class="faq-i"><button class="faq-q" aria-expanded="false">Is the website scalable as my business grows?<span class="aw" aria-hidden="true">&#9660;</span></button><div class="faq-a"><p>Absolutely. We architect every project with growth in mind — modular code, clean APIs, and cloud-ready infrastructure. Adding new features, handling more traffic, or expanding to new markets won't require rebuilding from scratch.</p></div></div>
+            </div>
+
+            <div class="faq-c">
+                <h4>Workflow &amp; Revisions</h4>
+                <div class="faq-i"><button class="faq-q" aria-expanded="false">How many design revisions are included?<span class="aw" aria-hidden="true">&#9660;</span></button><div class="faq-a"><p>Each plan includes 2-3 revision rounds during the design phase. Additional changes after sign-off are handled through a simple change request process at transparent rates.</p></div></div>
+                <div class="faq-i"><button class="faq-q" aria-expanded="false">How do we communicate during the project?<span class="aw" aria-hidden="true">&#9660;</span></button><div class="faq-a"><p>We set up a dedicated Slack channel or use your preferred tool. Expect weekly status updates, milestone demos, and async access to the project manager throughout the engagement.</p></div></div>
+            </div>
+
+            <div class="faq-c">
+                <h4>Security &amp; Compliance</h4>
+                <div class="faq-i"><button class="faq-q" aria-expanded="false">Do you sign NDAs for sensitive projects?<span class="aw" aria-hidden="true">&#9660;</span></button><div class="faq-a"><p>Yes, absolutely. We're happy to sign a Non-Disclosure Agreement before any project discussions begin — especially for fintech, healthcare, or proprietary product work.</p></div></div>
+                <div class="faq-i"><button class="faq-q" aria-expanded="false">How do you protect customer data?<span class="aw" aria-hidden="true">&#9660;</span></button><div class="faq-a"><p>We implement HTTPS everywhere, encrypted databases, secure authentication, regular audits, and GDPR-compliant data handling. We follow OWASP best practices and can meet specific compliance requirements (HIPAA, SOC 2) when needed.</p></div></div>
+                <div class="faq-i"><button class="faq-q" aria-expanded="false">Is the website accessible to people with disabilities?<span class="aw" aria-hidden="true">&#9660;</span></button><div class="faq-a"><p>We build with WCAG 2.1 AA standards in mind — proper ARIA labels, keyboard navigation, screen reader support, sufficient color contrast, and reduced-motion respect. Accessibility isn't an afterthought.</p></div></div>
+            </div>
+
+            <div class="faq-c">
+                <h4>Post-Launch Support</h4>
+                <div class="faq-i"><button class="faq-q" aria-expanded="false">What if I need urgent technical support after the warranty period?<span class="aw" aria-hidden="true">&#9660;</span></button><div class="faq-a"><p>We offer monthly retainer plans for ongoing support, or on-demand emergency support at agreed hourly rates. Critical issues are typically addressed within a few hours.</p></div></div>
+                <div class="faq-i"><button class="faq-q" aria-expanded="false">Can you migrate my existing website instead of building from scratch?<span class="aw" aria-hidden="true">&#9660;</span></button><div class="faq-a"><p>Yes, we can migrate your current site's content and structure to a new platform while improving design, performance, and SEO — without losing your existing data or rankings.</p></div></div>
+                <div class="faq-i"><button class="faq-q" aria-expanded="false">Do you offer training for my team on the admin panel?<span class="aw" aria-hidden="true">&#9660;</span></button><div class="faq-a"><p>Yes, every project includes a walkthrough session and documentation for your team. We cover content management, basic troubleshooting, and best practices so you're fully independent after handoff.</p></div></div>
+            </div>
+
+            <div class="faq-c">
+                <h4>General</h4>
+                <div class="faq-i"><button class="faq-q" aria-expanded="false">How long does it take to build a website?<span class="aw" aria-hidden="true">&#9660;</span></button><div class="faq-a"><p>It depends on the project scope. A landing page takes 1-2 weeks. E-commerce and full systems require 4-8 weeks with continuous reviews.</p></div></div>
+                <div class="faq-i"><button class="faq-q" aria-expanded="false">How do I start a project with you?<span class="aw" aria-hidden="true">&#9660;</span></button><div class="faq-a"><p>Contact us via the form or WhatsApp. We'll conduct a free consultation to understand your needs, then provide a detailed quote with a clear action plan.</p></div></div>
+                <div class="faq-i"><button class="faq-q" aria-expanded="false">Do you guarantee a #1 Google ranking?<span class="aw" aria-hidden="true">&#9660;</span></button><div class="faq-a"><p>No agency can honestly guarantee a #1 ranking — that depends on Google's algorithm. We implement solid on-page SEO fundamentals and offer ongoing optimization plans to improve visibility over time.</p></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+    <div class="ctr">
+        <div class="sh">
+            <h2>Start with a <span class="gt">free consultation</span></h2>
+        </div>
+        <div class="ct-grid">
+            <div class="ct-info">
+                <h2>Let's lift<br>your idea</h2>
+                <p>Tell us what you're building — a landing page, a store, a system, or an AI project. We reply with a scoped plan and a price.</p>
+                <div class="ci-ls">
+                    <div class="ci-r"><div class="ci-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5b7fe0" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><div class="ci-lb">Email</div><div class="ci-vl"><a href="mailto:hello@nextra.tech">hello@nextra.tech</a></div></div></div>
+                </div>
+            </div>
+            <form class="ct-fm" id="contactForm" novalidate>
+                <div class="fr"><label for="fn">Full Name</label><input type="text" id="fn" name="name" placeholder="Your name" required autocomplete="name"><div class="error">Please enter your name</div></div>
+                <div class="fr"><label for="fe">Email Address</label><input type="email" id="fe" name="email" placeholder="you@example.com" required autocomplete="email"><div class="error">Please enter a valid email address</div></div>
+                <div class="fr"><label for="fp">Phone Number</label><input type="tel" id="fp" name="phone" placeholder="Your phone number" autocomplete="tel"><div class="error">Please enter a valid phone number</div></div>
+                <div class="fr"><label for="fs">Service Needed</label><select id="fs" name="service" required><option value="" disabled selected>Choose a service</option><option value="web">Web Development</option><option value="mobile">Mobile App</option><option value="accounting">Accounting System</option><option value="ai">AI Solution</option><option value="other">Other</option></select></div>
+                <div class="fr"><label for="fm">Message</label><textarea id="fm" name="message" placeholder="Tell us about your project..." required></textarea><div class="error">Please enter your message</div></div>
+                <button type="submit" class="btn bf" id="submitBtn">Lift Your Project</button>
+                <div class="form-status" id="formStatus"></div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta">
+    <div class="ctr">
+        <h2>Ready to <span class="gt">lift your idea?</span></h2>
+        <p>A free consultation turns one idea into a written scope and a fixed price.</p>
+        <a href="#contact" class="btn bf">Get a Free Consultation</a>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="ft">
+    <div class="ctr">
+        <div class="ft-grid">
+            <div class="ft-br">
+                <a href="#home" class="nav-logo" style="margin-bottom:.5rem">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20 2C29 12 33 19 33 25.5a13 13 0 0 1-26 0C7 19 11 12 20 2Z" fill="#c9a33c"/><path d="M20 2C29 12 33 19 33 25.5a13 13 0 0 1-26 0C7 19 11 12 20 2Z" stroke="#f4eddc" stroke-opacity=".45" stroke-width="1"/><path d="M14 27V13l7 6 7-6v14" stroke="#0e1317" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Nextra<span style="color:var(--a)">.</span>
+                </a>
+                <p>Nextra is a technology studio building websites, apps, AI, and accounting systems for growing businesses.</p>
+            </div>
+            <div class="ft-col"><h4>Services</h4><ul><li><a href="#services">Web Development</a></li><li><a href="#services">Mobile Apps</a></li><li><a href="#services">AI Solutions</a></li><li><a href="#services">Accounting Systems</a></li></ul></div>
+            <div class="ft-col"><h4>Company</h4><ul><li><a href="#about">About Us</a></li><li><a href="#portfolio">Our Work</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+            <div class="ft-col"><h4>Support</h4><ul><li><a href="#contact">Contact Us</a></li><li><a href="#faq">FAQ</a></li><li><a href="#process">How We Work</a></li></ul></div>
+        </div>
+        <div class="ft-bot">
+            <span>&copy; 2026 Nextra. All rights reserved.</span>
+        </div>
+    </div>
+</footer>
+
+<!-- ===== SCRIPTS ===== -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    // ===== GLOBAL PREFERENCES =====
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ===== LANGUAGE SYSTEM =====
+    const TR = {
+        nav: { services:'الخدمات', about:'من نحن', work:'أعمالنا', process:'كيف نعمل', pricing:'الأسعار', touch:'تواصل معنا' },
+        hero: {
+            badge:'فكرة واحدة، إطلاق واحد',
+            h1a:'فكرة واحدة.', h1b:'رفعة واحدة إلى الإطلاق.',
+            desc:'نيكسترا يحوّل الفكرة الواحدة إلى منتج مكتمل — نخطط ونبني ونطلق تحت سقف واحد، بسعر تتفق عليه قبل أن نبدأ.',
+            cta:'ارفع فكرتك'
+        },
+        portal: {
+            badge:'المشط الأخير',
+            h2a:'كل إطلاق هو', h2b:'رفعة واحدة.',
+            desc:'مرر عبر الاستوديو. كل ضربة مشط تقرّب ورقتك من الورق — واللمسة الأخيرة هي الإطلاق. اسحب عبر الحمّام وحرّك الصبغ بنفسك.',
+            cta:'ارفع مشروعك'
+        },
+        services: {
+            h2a:'ست حِرف،', h2b:'استوديو واحد',
+            sub:'كل خدمة صبغة في الحمّام نفسه — تُزاح ولا تُمزج.',
+            c1:'الذكاء الاصطناعي', c1d:'ذكاء اصطناعي مخصص لأتمتة العمليات وتحليل البيانات وقرارات أسرع وأدق.',
+            c2:'تطوير الويب', c2d:'مواقع سريعة ومتجاوبة تبني هويتك وتحوّل الزوار إلى عملاء.',
+            c3:'البرمجيات المحاسبية', c3d:'فواتير ومخزون وتقارير مالية تدار من واجهة واحدة واضحة.',
+            c4:'تطبيقات الموبايل', c4d:'تطبيقات iOS وAndroid بإحساس أصيل وأداء يطابق التوقعات.',
+            c5:'الحوسبة السحابية', c5d:'بنية آمنة قابلة للتوسع تُبقي أعمالك تعمل وتنمو.',
+            c6:'الأمن السيبراني', c6d:'حماية للبيانات والأنظمة ببروتوكولات حالية ودفاعات متعددة الطبقات.'
+        },
+        about: {
+            h2a:'الاستوديو الذي', h2b:'يقف خلف الورقة',
+            p1:'نيكسترا استوديو تقني. نخطط ونصمم ونبني ونطلق برمجيات للأعمال النامية — فرق صغيرة تعامل كل إطلاق كمنتج واحد، وتريد شريكاً يفعل الشيء نفسه.',
+            p2:'نعمل بالعربية والإنجليزية، في العالم العربي وخارجه، مع فريق واحد مخصص من أول اتصال حتى الإطلاق.',
+            f1:'فريق واحد من البداية للنهاية', f2:'نطاق ثابت متفق عليه كتابياً', f3:'الكود ملكك', f4:'عربية وإنجليزية أصيلة',
+            pv1:'خطة', pd1:'نطاق متفق عليه كتابياً',
+            pv2:'بناء', pd2:'فريق واحد مخصص',
+            pv3:'إطلاق', pd3:'الكود ملكك'
+        },
+        portfolio: {
+            h2a:'ما تصبح عليه', h2b:'الورقة',
+            sub:'معاينات لواجهات المنصات التي نبنيها — اضغط للتشغيل.',
+            t1:'الذكاء الاصطناعي', n1:'لوحة تحليلات', d1:'واجهة تحليلات حيّة: لوحات ومرشحات وتنبيهات لبيانات أعمالك.',
+            t2:'تطوير الويب', n2:'واجهة متجر', d2:'متجر إلكتروني: كتالوج وسلة ودفع في تدفق واحد.',
+            t3:'برمجيات', n3:'مسك الدفاتر', d3:'مساحة عمل محاسبية: فواتير ومخزون وتقارير في لمحة.'
+        },
+        tech: {
+            badge:'التقنيات',
+            h2a:'أدوات', h2b:'نعمل فيها',
+            items: [
+                { tag:'الواجهات', title:'React', desc:'مكتبة واجهات حديثة لبناء مكونات تفاعلية وبنية واجهة قوية.' },
+                { tag:'الخوادم', title:'Python & Django', desc:'أطر عمل خوادم قوية للتطبيقات عالية البيانات وأنظمة الذكاء الاصطناعي.' },
+                { tag:'البنية التحتية', title:'AWS والحوسبة السحابية', desc:'بنية سحابية قابلة للتوسع مع شبكات توصيل المحتوى (CDN) وبنية خادم بلا خادم.' },
+                { tag:'الذكاء', title:'TensorFlow والذكاء الاصطناعي', desc:'أطر عمل التعلم العميق لبناء شبكات عصبية مخصصة ونماذج تنبؤية.' },
+                { tag:'DevOps', title:'Docker وCI/CD', desc:'نشر بالحاويات مع اختبارات آلية وخطوط تكامل مستمر.' },
+                { tag:'الموبايل', title:'React Native', desc:'تطوير موبايل متعدد المنصات مع أداء أصلي وقاعدة كود مشتركة.' },
+                { tag:'قواعد البيانات', title:'PostgreSQL وRedis', desc:'تخزين بيانات قوي مع طبقات تخزين مؤقت لتطبيقات الأداء العالي.' },
+                { tag:'التحليلات', title:'تحليلات لحظية', desc:'لوحات تحكم حية وتصور بيانات لأعمال قابلة للتنفيذ.' }
+            ]
+        },
+        process: {
+            h2a:'ثلاث ضربات،', h2b:'ورقة واحدة',
+            sub:'عملية بسيطة وشفافة — السعر على الطاولة قبل أول سطر كود.',
+            s1:'نستمع', s1d:'استشارة مجانية. نرسم الفكرة والمستخدمين والميزانية — ثم نكتب النطاق بوضوح.',
+            s2:'نبني', s2d:'فريق واحد مخصص يصمم ويبني ويراجع معك في كل ضربة مشط.',
+            s3:'نرفع', s3d:'إطلاق ودعم مستمر. الكود والتصميم والمحتوى ملكك من اليوم الأول.'
+        },
+        pricing: {
+            h2a:'تسعير', h2b:'نزيه',
+            sub:'لا رسوم خفية ولا فواتير مفاجئة — السعر يُتفق عليه قبل أول سطر كود.',
+            p1:'صفحات ومواقع', v1:'سعر ثابت', p2:'منصات ومتاجر', v2:'دفعات مرحلية', p3:'أنظمة وذكاء اصطناعي', v3:'نطاق مخصص',
+            f1:'صفحة هبوط احترافية', f2:'تصميم متجاوب بالكامل', f3:'لوحة تحكم بسيطة', f4:'دعم 3 أشهر', f5:'شهادة SSL مجانية',
+            f6:'موقع كامل + متجر إلكتروني', f7:'نظام إدارة محتوى', f8:'تكامل الدفع', f9:'لوحة تحكم متقدمة', f10:'دعم سنة', f11:'أسس تحسين محركات البحث',
+            f12:'تطوير مخصص 100%', f13:'ذكاء اصطناعي متكامل', f14:'أنظمة إدارة العملاء', f15:'واجهات مفتوحة (API)', f16:'دعم مخصص', f17:'مدير مشروع',
+            b1:'اطلب عرض سعر', b2:'تواصل معنا', badge:'الأكثر طلباً'
+        },
+        calc: {
+            h2a:'احسب وزن', h2b:'مشروعك',
+            sub:'اختر ما تحتاجه — الاستوديو يقيسه على مقياس من 10. السعر الدقيق بعد استشارة مجانية.',
+            step1:'نوع المشروع', step2:'الميزات والإضافات', step3:'خطة الدعم',
+            opt1:'موقع إلكتروني', opt2:'تطبيق موبايل', opt3:'تجارة إلكترونية', opt4:'نظام مخصص',
+            feat1:'تكامل الذكاء الاصطناعي', feat2:'بوابة الدفع', feat3:'نظام إدارة العملاء', feat4:'تحسين محركات البحث (SEO)', feat5:'متعدد اللغات', feat6:'لوحة التحكم', feat7:'واجهة برمجة (API)', feat8:'لوحة التحليلات',
+            sup1:'3 أشهر', sup2:'6 أشهر', sup3:'سنة كاملة',
+            included:'مشمول', summary:'اختياراتك', total:'مقياس المشروع',
+            quote:'اطلب عرضاً مسعّراً', compare:'كيف يعمل التسعير'
+        },
+        faq: {
+            h2a:'إجابات', h2b:'واضحة',
+            cat1:'الأسعار والمدفوعات', cat2:'الملكية والتقنية', cat3:'سير العمل', cat4:'الأمان والامتثال', cat5:'الدعم بعد الإطلاق', cat6:'عام',
+            q1:'هل السعر المعروض نهائي أم توجد تكاليف إضافية مخفية؟',
+            a1:'السعر المذكور يشمل كل ما ورد في العرض — التصميم والتطوير والاختبار والإطلاق. الاستضافة والدومين والصيانة الدورية تكاليف منفصلة نكشفها مسبقاً. لا فواتير مفاجئة أبداً.',
+            q2:'ماذا يحدث إذا تجاوز المشروع الميزانية المتفق عليها؟',
+            a2:'نعمل بنموذج سعر ثابت بناءً على وثيقة نطاق مفصلة. إذا طلبت ميزات إضافية خارج النطاق الأصلي، نقدم طلب تغيير شفاف مع التسعير قبل أي عمل إضافي. أنت تبقى مسيطراً.',
+            q3:'هل يوجد ضمان لاسترجاع الأموال؟',
+            a3:'نقدم مدفوعات مرحلية، فتدفع فقط مع إنجاز كل مرحلة واعتمادها. إذا لم تكن راضياً بعد مرحلة الاكتشاف، يمكنك الانسحاب بعد دفع ما تم إنجازه فقط.',
+            q4:'هل تدعمون الدفع بالأقساط؟',
+            a4:'نعم، نقدم خيارات دفع مرنة تشمل الدفع بالأقساط أثناء مراحل المشروع — عادةً 30% مقدماً و40% في المنتصف و30% عند الإطلاق.',
+            q5:'هل أملك الموقع والكود المصدري بعد التسليم؟',
+            a5:'نعم، 100%. بعد سداد الدفعة النهائية تتلقى ملكية كاملة للكود والتصميم والمحتوى — بدون أي اعتماد مستمر علينا.',
+            q6:'ما هي التقنيات التي تستخدمونها ولماذا؟',
+            a6:'نختار التقنيات حسب احتياجاتك — لا حسب الصيحات الرائجة. لمواقع سريعة وقابلة للتوسع نستخدم HTML/CSS/JS حديث أو Next.js. للتطبيقات نستخدم React Native أو Flutter.',
+            q7:'هل الموقع قابل للتوسع إذا نما نشاطي؟',
+            a7:'بالتأكيد. نصمم كل مشروع مع مراعاة النمو — كود معياري وواجهات API نظيفة وبنية سحابية جاهزة.',
+            q8:'كم عدد التعديلات المسموحة أثناء التصميم؟',
+            a8:'كل خطة تشمل 2-3 جولات تعديلات أثناء مرحلة التصميم. التغييرات الإضافية بعد الاعتماد تتم عبر طلب تغيير بأسعار شفافة.',
+            q9:'كيف نتواصل أثناء المشروع؟',
+            a9:'ننشئ قناة Slack مخصصة أو نستخدم الأداة التي تفضلها. توقّع تحديثات أسبوعية وعروض مراحل ووصولاً مباشراً لمدير المشروع.',
+            q10:'هل تعملون اتفاقية سرية (NDA) للمشاريع الحساسة؟',
+            a10:'نعم، بكل سرور. نوقع اتفاقية عدم الإفصاح قبل أي مناقشات مشروع — خاصة للأعمال المالية والصحية.',
+            q11:'كيف تضمنون حماية بيانات العملاء؟',
+            a11:'نطبق HTTPS في كل مكان وقواعد بيانات مشفرة ومصادقة آمنة ومراجعات دورية والامتثال لـ GDPR. نتبع أفضل ممارسات OWASP.',
+            q12:'هل الموقع يحترم معايير الوصولية للأشخاص ذوي الإعاقة؟',
+            a12:'نبني وفق معايير WCAG 2.1 AA — تسميات ARIA صحيحة وتنقل عبر لوحة المفاتيح ودعم قارئ الشاشة وتباين لوني كافٍ.',
+            q13:'ماذا يحدث إذا احتجت دعم طارئ بعد فترة الضمان؟',
+            a13:'نقدم خطط اشتراك شهري للدعم المستمر أو دعم حسب الطلب بأسعار ساعة متفق عليها. المشاكل الحرجة تُعالج في غضون ساعات.',
+            q14:'هل تنقلون موقعاً موجوداً بدلاً من البناء من الصفر؟',
+            a14:'نعم، ننقل محتوى وموقعك الحالي إلى منصة جديدة مع تحسين الأداء والتصميم ومحركات البحث — بدون فقدان بياناتك أو ترتيبك.',
+            q15:'هل تقدمون تدريباً لفريقي على لوحة التحكم؟',
+            a15:'نعم، كل مشروع يشمل جلسة تدريبية وتوثيقاً لفريقك. نغطي إدارة المحتوى وأساسيات استكشاف الأخطاء وأفضل الممارسات.',
+            q16:'كم يستغرق بناء الموقع؟',
+            a16:'يعتمد على نطاق المشروع. صفحة الهبوط تستغرق 1-2 أسبوع. التجارة الإلكترونية والأنظمة الكاملة تتطلب 4-8 أسابيع.',
+            q17:'كيف نبدأ مشروعاً معكم؟',
+            a17:'تواصل معنا عبر النموذج أو واتساب. نجري استشارة مجانية لفهم احتياجاتك ثم نقدم عرض سعر مفصل مع خطة عمل واضحة.',
+            q18:'هل تضمنون الترتيب الأول في محركات البحث؟',
+            a18:'لا يمكن لأي وكالة أن تضمن الترتيب الأول بصدق — يعتمد على خوارزميات البحث. نطبق أساسيات تحسين محركات البحث (SEO) القوية ونقدم خطط تحسين مستمرة.'
+        },
+        contact: {
+            h2a:'ابدأ', h2b:'باستشارة مجانية',
+            ha:'لنرفع', hb:'فكرتك',
+            p:'أخبرنا بما تبنيه — صفحة، متجراً، نظاماً، أو مشروع ذكاء اصطناعي. نرد بنطاق مكتوب وسعر واضح.',
+            lb2:'البريد الإلكتروني', v2:'hello@nextra.tech',
+            fn:'الاسم الكامل', fe:'البريد الإلكتروني', fp:'رقم الهاتف', fs:'الخدمة المطلوبة', fm:'الرسالة',
+            pn:'اسمك', pe:'you@example.com', pp:'رقم هاتفك', pm:'أخبرنا عن مشروعك...',
+            sn:'اختر خدمة', s1:'تطوير الويب', s2:'تطبيق موبايل', s3:'نظام محاسبي', s4:'حل ذكاء اصطناعي', s5:'أخرى',
+            btn:'ارفع مشروعك', err1:'من فضلك أدخل اسمك', err2:'من فضلك أدخل بريداً صالحاً', err3:'من فضلك أدخل هاتفاً صالحاً', err4:'من فضلك أدخل رسالتك',
+            sending:'جاري الإرسال...', sent:'تم الإرسال بنجاح! سنتواصل معك قريباً.',
+            fail:'فشل الإرسال. حاول مرة أخرى أو راسلنا على hello@nextra.tech'
+        },
+        cta: {
+            h2a:'مستعد لترفع', h2b:'فكرتك؟',
+            p:'استشارة مجانية تحوّل فكرة واحدة إلى نطاق مكتوب وسعر ثابت.',
+            btn:'احصل على استشارة مجانية'
+        },
+        footer: {
+            desc:'نيكسترا استوديو تقني يبني مواقع وتطبيقات وذكاء اصطناعي وأنظمة محاسبية للأعمال النامية.',
+            c1:'الخدمات', c1a:'تطوير الويب', c1b:'تطبيقات الموبايل', c1c:'حلول الذكاء الاصطناعي', c1d:'الأنظمة المحاسبية',
+            c2:'الشركة', c2a:'من نحن', c2b:'أعمالنا', c2c:'الأسعار', c2d:'الأسئلة الشائعة',
+            c3:'الدعم', c3a:'تواصل معنا', c3b:'الأسئلة الشائعة', c3c:'كيف نعمل',
+            copy:'© 2026 نيكسترا. جميع الحقوق محفوظة.'
+        }
+    };
+
+    let currentLang = localStorage.getItem('nextra-lang') || 'en';
+
+    function setHeadline(el, a, b) {
+        if (!el) return;
+        if (el.childNodes[0]) el.childNodes[0].textContent = a + ' ';
+        const sp = el.querySelector('span');
+        if (sp) sp.textContent = b;
+    }
+
+    function restoreOriginals() {
+        // Nav
+        const nl = document.getElementById('nl');
+        if (nl) {
+            const links = nl.querySelectorAll('a:not(.btn)');
+            const origNav = ['Services','About','Work','Process','Pricing'];
+            links.forEach((a,i) => { if (origNav[i]) a.textContent = origNav[i]; });
+            const ctaBtn = nl.querySelector('a.btn');
+            if (ctaBtn) ctaBtn.textContent = 'Get in Touch';
+        }
+        // Hero
+        const heroBadge = document.querySelector('.hero-badge');
+        if (heroBadge) { const nodes = heroBadge.childNodes; for (let i = nodes.length - 1; i >= 0; i--) { if (nodes[i].nodeType === 3 && nodes[i].textContent.trim()) { nodes[i].textContent = 'One idea, one launch'; break; } } }
+        const h1 = document.querySelector('.hero h1');
+        if (h1) h1.innerHTML = 'One idea.<br><span class="gt">One lift to launch.</span>';
+        const hd = document.querySelector('.hero-desc');
+        if (hd) hd.textContent = 'Nextra turns a single idea into a finished product — planning, building, and launching it under one roof, at a price you agree on before we start.';
+        const hCta = document.querySelector('.hero-cta a');
+        if (hCta) hCta.textContent = 'Lift Your Idea';
+        // Portal
+        const pBadge = document.querySelector('.portal-badge');
+        if (pBadge) pBadge.textContent = 'The Final Comb';
+        const pH2 = document.querySelector('.portal-content h2');
+        if (pH2) pH2.innerHTML = 'Every launch is a <span class="gt">single lift.</span>';
+        const pDesc = document.querySelector('.portal-content p');
+        if (pDesc) pDesc.textContent = 'Scroll through the studio. Each pass of the comb pulls your sheet closer to the paper — the final contact is the launch. Drag across the bath and disturb the pigment yourself.';
+        const pCta = document.querySelector('.portal-content a.btn');
+        if (pCta) pCta.textContent = 'Lift Your Project';
+        // Services
+        const svcH2 = document.querySelector('#services .sh h2');
+        if (svcH2) svcH2.innerHTML = 'Six crafts, <span class="gt">one studio</span>';
+        const svcSub = document.querySelector('#services .sh p');
+        if (svcSub) svcSub.textContent = 'Every service is a pigment in the same bath — they displace each other, never dilute.';
+        const svcData = [['Artificial Intelligence','Custom AI for process automation, data analysis, and faster, better-informed decisions.'],['Web Development','Fast, responsive sites that build your identity and turn visitors into customers.'],['Accounting Software','Invoices, inventory, and financial reports managed from one clear interface.'],['Mobile Apps','iOS and Android apps with a native feel and performance that matches.'],['Cloud Computing','Secure, scalable infrastructure that keeps your business running and growing.'],['Cybersecurity','Data and systems protected with current protocols and layered defenses.']];
+        document.querySelectorAll('#services .svc').forEach((card,i) => { if (svcData[i]) { const h = card.querySelector('h3'); const p = card.querySelector('p'); if (h) h.textContent = svcData[i][0]; if (p) p.textContent = svcData[i][1]; } });
+        // About
+        const abH2 = document.querySelector('#about .ab-txt h2');
+        if (abH2) abH2.innerHTML = 'The studio behind <span class="gt">the sheet</span>';
+        const abPs = document.querySelectorAll('#about .ab-txt > p');
+        if (abPs[0]) abPs[0].textContent = 'Nextra is a technology studio. We plan, design, build, and launch software for growing businesses — teams that treat every release like a one-off, and want a partner who does the same.';
+        if (abPs[1]) abPs[1].textContent = 'We work in Arabic and English, across the Arab world and beyond, with one dedicated team from your first call to your launch.';
+        const abChks = document.querySelectorAll('#about .ac-i');
+        const ac = ['One team, end to end','Scope agreed in writing','You own the code','Arabic and English, natively'];
+        abChks.forEach((el,i) => { if (ac[i]) el.childNodes[el.childNodes.length-1].textContent = ac[i]; });
+        const fvs = document.querySelectorAll('.fc-v');
+        const fls = document.querySelectorAll('.fc-l');
+        const fv = ['Plan','Build','Launch']; const fl = ['Scope agreed in writing','One dedicated team','You own everything'];
+        fvs.forEach((el,i) => { if (fv[i]) el.textContent = fv[i]; });
+        fls.forEach((el,i) => { if (fl[i]) el.textContent = fl[i]; });
+        // Portfolio
+        const pfH2 = document.querySelector('#portfolio .sh h2');
+        if (pfH2) pfH2.innerHTML = 'What the sheet <span class="gt">becomes</span>';
+        const pfSub = document.querySelector('#portfolio .sh p');
+        if (pfSub) pfSub.textContent = 'Interface previews of the platforms we build — click to play.';
+        const wkData = [['Artificial Intelligence','Analytics Console','A live analytics interface — dashboards, filters, and alerts for business data.'],['Web Development','Storefront','An e-commerce storefront — catalogue, cart, and checkout in one flow.'],['Software','Ledger','An accounting workspace — invoices, inventory, and reports at a glance.']];
+        document.querySelectorAll('#portfolio .wk').forEach((card,i) => { if (wkData[i]) { const tag = card.querySelector('.wk-tag'); const h = card.querySelector('h3'); const d = card.querySelector('.wk-desc'); if (tag) tag.textContent = wkData[i][0]; if (h) h.textContent = wkData[i][1]; if (d) d.textContent = wkData[i][2]; } });
+        // Tech
+        const techH2 = document.querySelector('#techScroll .sh h2');
+        if (techH2) techH2.innerHTML = 'Tools we <span class="gt">work in</span>';
+        const techData = [['React','Modern UI library for building interactive interfaces with component-based architecture.'],['Python & Django','Powerful backend frameworks for data-intensive applications and AI systems.'],['AWS & Cloud','Scalable cloud infrastructure with auto-scaling, CDN, and serverless architecture.'],['TensorFlow & AI','Deep learning frameworks for building custom neural networks and predictive models.'],['Docker & CI/CD','Containerized deployments with automated testing and continuous integration pipelines.'],['React Native','Cross-platform mobile development with native performance and shared codebase.'],['PostgreSQL & Redis','Robust data storage with caching layers for high-performance applications.'],['Real-time Analytics','Live dashboards and data visualization for actionable business intelligence.']];
+        document.querySelectorAll('#techScroll .tc-slide').forEach((item,i) => { if (techData[i]) { const h = item.querySelector('h3'); const p = item.querySelector('.tc-body p'); if (h) h.textContent = techData[i][0]; if (p) p.textContent = techData[i][1]; } });
+        // Process
+        const prH2 = document.querySelector('#process .sh h2');
+        if (prH2) prH2.innerHTML = 'Three passes, <span class="gt">one sheet</span>';
+        const prSub = document.querySelector('#process .sh p');
+        if (prSub) prSub.textContent = 'A simple, transparent process — the price is on the table before the first line of code.';
+        const stpData = [['Listen','A free consultation. We map the idea, the users, and the budget — then put the scope in writing.'],['Build','One dedicated team designs, builds, and reviews with you at every pass of the comb.'],['Lift','Launch and support. You own the code, the design, and the content from day one.']];
+        document.querySelectorAll('#process .stp').forEach((el,i) => { if (stpData[i]) { const h = el.querySelector('h3'); const p = el.querySelector('p'); if (h) h.textContent = stpData[i][0]; if (p) p.textContent = stpData[i][1]; } });
+        // Pricing
+        const pcH2 = document.querySelector('#pricing .sh h2');
+        if (pcH2) pcH2.innerHTML = 'Pricing, <span class="gt">made honest</span>';
+        const pcSub = document.querySelector('#pricing .sh p');
+        if (pcSub) pcSub.textContent = 'No hidden fees, no surprise invoices — the price is agreed before the first line of code.';
+        const pcData = [
+            ['Landing & Sites','Fixed price','One page to one product — a clear scope, one fixed price',['Professional landing page','Responsive design','Simple admin','3 months support','Free SSL certificate'],'Request a quote',false],
+            ['Platforms & Stores','Milestone payments','Websites, stores, and systems — paid per approved milestone',['Full website + e-commerce','Content management','Payment integration','Advanced dashboard','1 year support','SEO foundations'],'Request a quote',true],
+            ['Systems & AI','Custom scope','Deep integrations, AI, and automation — scoped together with you',['100% custom development','Integrated AI','CRM systems','Open APIs','Dedicated support','Project manager'],'Contact us',false]
+        ];
+        document.querySelectorAll('#pricing .prc-card').forEach((card,i) => { if (pcData[i]) {
+            const nm = card.querySelector('.prc-nm'); if (nm) nm.textContent = pcData[i][0];
+            const vl = card.querySelector('.prc-vl'); if (vl) vl.textContent = pcData[i][1];
+            const ds = card.querySelector('.prc-ds'); if (ds) ds.textContent = pcData[i][2];
+            const ls = card.querySelectorAll('.prc-ls li'); ls.forEach((li,j) => { if (pcData[i][3][j]) li.textContent = pcData[i][3][j]; });
+            const btn = card.querySelector('.btn'); if (btn) btn.textContent = pcData[i][4];
+            const bd = card.querySelector('.prc-bd'); if (bd) bd.textContent = 'Most chosen';
+        } });
+        // Calculator
+        const calcH2 = document.querySelector('#calculator .sh h2');
+        if (calcH2) calcH2.innerHTML = 'Scope your project, <span class="gt">see the weight</span>';
+        const calcSub = document.querySelector('#calculator .sh p');
+        if (calcSub) calcSub.textContent = 'Select what you need — the studio sizes it on a 10-point scale. Exact pricing comes from a free consultation.';
+        const calcSteps = document.querySelectorAll('.calc-step-title');
+        const cSteps = ['Project Type','Features & Add-ons','Support Plan'];
+        calcSteps.forEach((el,i) => { if (cSteps[i]) { const span = el.querySelector('span'); el.textContent = ''; if (span) el.appendChild(span); el.appendChild(document.createTextNode(' ' + cSteps[i])); } });
+        const cOpts = ['Website','Mobile App','E-Commerce','Custom System'];
+        document.querySelectorAll('#calcType .calc-opt-name').forEach((el,i) => { if (cOpts[i]) el.textContent = cOpts[i]; });
+        const cFeats = ['AI Integration','Payment Gateway','CRM System','SEO Optimization','Multi-language','Admin Dashboard','API Integration','Analytics Dashboard'];
+        document.querySelectorAll('.calc-feat-name').forEach((el,i) => { if (cFeats[i]) el.textContent = cFeats[i]; });
+        const cSups = ['3 Months','6 Months','1 Year'];
+        document.querySelectorAll('#calcSupport .calc-opt-name').forEach((el,i) => { if (cSups[i]) el.textContent = cSups[i]; });
+        const cSum = document.querySelector('.calc-sum-title'); if (cSum) cSum.textContent = 'Your Selection';
+        const cLabel = document.querySelector('.calc-sum-total .label'); if (cLabel) cLabel.textContent = 'Scope score';
+        const qBtn = document.getElementById('calcQuoteBtn'); if (qBtn) qBtn.textContent = 'Get a Scoped Quote';
+        const compare = document.querySelector('#calculator .calc-cta .bg'); if (compare) compare.textContent = 'How pricing works';
+        // FAQ
+        const faqH2 = document.querySelector('#faq .sh h2');
+        if (faqH2) faqH2.innerHTML = 'Straight <span class="gt">answers</span>';
+        const faqCats = document.querySelectorAll('#faq .faq-c h4');
+        const c = ['Pricing & Payment','Ownership & Technical','Workflow & Revisions','Security & Compliance','Post-Launch Support','General'];
+        faqCats.forEach((el,i) => { if (c[i]) el.textContent = c[i]; });
+        const faqEN = [
+            ['Is the displayed price final, or are there hidden costs?','The price quoted covers everything outlined in the proposal — design, development, testing, and launch. Hosting, domain renewal, and ongoing maintenance are separate recurring costs we disclose upfront. No surprise invoices, ever.'],
+            ['What happens if the project exceeds the agreed budget?','We work with a fixed-price model based on a detailed scope document. If you request additional features beyond the original scope, we provide a transparent change order with pricing before any extra work begins. You stay in control.'],
+            ['Is there a money-back guarantee?',"We offer milestone-based payments, so you only pay as each phase is completed and approved. If you're not satisfied after the discovery phase, you can walk away having paid only for work completed up to that point."],
+            ['Do you support installment payments?','Yes, we offer flexible payment options including payments in installments during project milestones — typically 30% upfront, 40% at mid-point, and 30% at launch.'],
+            ['Do I own the final website and source code?','Yes, 100%. Once final payment is made, you receive full ownership of the code, design files, and content — with no ongoing dependency on us. We never lock clients into proprietary platforms.'],
+            ['What technologies do you use and why?',"We choose technologies based on your needs — not trends. For fast, scalable websites we use modern HTML/CSS/JS or frameworks like Next.js. For apps, we use React Native or Flutter. For enterprise systems, we recommend proven stacks. Every choice comes with a clear rationale."],
+            ['Is the website scalable as my business grows?','Absolutely. We architect every project with growth in mind — modular code, clean APIs, and cloud-ready infrastructure. Adding new features, handling more traffic, or expanding to new markets won\'t require rebuilding from scratch.'],
+            ['How many design revisions are included?','Each plan includes 2-3 revision rounds during the design phase. Additional changes after sign-off are handled through a simple change request process at transparent rates.'],
+            ['How do we communicate during the project?','We set up a dedicated Slack channel or use your preferred tool. Expect weekly status updates, milestone demos, and async access to the project manager throughout the engagement.'],
+            ['Do you sign NDAs for sensitive projects?',"Yes, absolutely. We're happy to sign a Non-Disclosure Agreement before any project discussions begin — especially for fintech, healthcare, or proprietary product work."],
+            ['How do you protect customer data?',"We implement HTTPS everywhere, encrypted databases, secure authentication, regular audits, and GDPR-compliant data handling. We follow OWASP best practices and can meet specific compliance requirements (HIPAA, SOC 2) when needed."],
+            ['Is the website accessible to people with disabilities?',"We build with WCAG 2.1 AA standards in mind — proper ARIA labels, keyboard navigation, screen reader support, sufficient color contrast, and reduced-motion respect. Accessibility isn't an afterthought."],
+            ['What if I need urgent technical support after the warranty period?','We offer monthly retainer plans for ongoing support, or on-demand emergency support at agreed hourly rates. Critical issues are typically addressed within a few hours.'],
+            ['Can you migrate my existing website instead of building from scratch?',"Yes, we can migrate your current site's content and structure to a new platform while improving design, performance, and SEO — without losing your existing data or rankings."],
+            ['Do you offer training for my team on the admin panel?',"Yes, every project includes a walkthrough session and documentation for your team. We cover content management, basic troubleshooting, and best practices so you're fully independent after handoff."],
+            ['How long does it take to build a website?','It depends on the project scope. A landing page takes 1-2 weeks. E-commerce and full systems require 4-8 weeks with continuous reviews.'],
+            ['How do I start a project with you?',"Contact us via the form or WhatsApp. We'll conduct a free consultation to understand your needs, then provide a detailed quote with a clear action plan."],
+            ['Do you guarantee a #1 Google ranking?',"No agency can honestly guarantee a #1 ranking — that depends on Google's algorithm. We implement solid on-page SEO fundamentals and offer ongoing optimization plans to improve visibility over time."]
+        ];
+        document.querySelectorAll('#faq .faq-i').forEach((item,i) => { if (faqEN[i]) { const btn = item.querySelector('.faq-q'); const ans = item.querySelector('.faq-a p'); if (btn) { const aw = btn.querySelector('.aw'); if (aw) { btn.textContent = faqEN[i][0]; btn.appendChild(aw); } } if (ans) ans.textContent = faqEN[i][1]; } });
+        // Contact
+        const ctSecH2 = document.querySelector('#contact .sh h2');
+        if (ctSecH2) ctSecH2.innerHTML = 'Start with a <span class="gt">free consultation</span>';
+        const ctInfoH2 = document.querySelector('#contact .ct-info h2');
+        if (ctInfoH2) ctInfoH2.innerHTML = 'Let\'s lift<br>your idea';
+        const ctP = document.querySelector('#contact .ct-info > p');
+        if (ctP) ctP.textContent = 'Tell us what you\'re building — a landing page, a store, a system, or an AI project. We reply with a scoped plan and a price.';
+        const ciLbs = document.querySelectorAll('#contact .ci-lb');
+        const ciVls = document.querySelectorAll('#contact .ci-vl');
+        if (ciLbs[0]) ciLbs[0].textContent = 'Email';
+        if (ciVls[0]) ciVls[0].textContent = 'hello@nextra.tech';
+        const fmLabels = document.querySelectorAll('#contactForm label');
+        const l = ['Full Name','Email Address','Phone Number','Service Needed','Message'];
+        fmLabels.forEach((el,i) => { if (l[i]) el.textContent = l[i]; });
+        const fn = document.getElementById('fn'); if (fn) fn.placeholder = 'Your name';
+        const fe = document.getElementById('fe'); if (fe) fe.placeholder = 'you@example.com';
+        const fp = document.getElementById('fp'); if (fp) fp.placeholder = 'Your phone number';
+        const fm = document.getElementById('fm'); if (fm) fm.placeholder = 'Tell us about your project...';
+        const fs = document.getElementById('fs');
+        if (fs) { const o = ['Choose a service','Web Development','Mobile App','Accounting System','AI Solution','Other']; for (let i = 0; i < fs.options.length && i < o.length; i++) fs.options[i].textContent = o[i]; }
+        const submitBtn = document.getElementById('submitBtn'); if (submitBtn) submitBtn.textContent = 'Lift Your Project';
+        // CTA
+        const ctaH2 = document.querySelector('.cta h2');
+        if (ctaH2) ctaH2.innerHTML = 'Ready to <span class="gt">lift your idea?</span>';
+        const ctaP = document.querySelector('.cta p');
+        if (ctaP) ctaP.textContent = 'A free consultation turns one idea into a written scope and a fixed price.';
+        const ctaBtn = document.querySelector('.cta .btn');
+        if (ctaBtn) ctaBtn.textContent = 'Get a Free Consultation';
+        // Footer
+        const ftDesc = document.querySelector('.ft-br p');
+        if (ftDesc) ftDesc.textContent = 'Nextra is a technology studio building websites, apps, AI, and accounting systems for growing businesses.';
+        const ftCols = document.querySelectorAll('.ft-col');
+        if (ftCols[0]) { ftCols[0].querySelector('h4').textContent = 'Services'; ftCols[0].querySelectorAll('a').forEach((a,i) => { const k = ['Web Development','Mobile Apps','AI Solutions','Accounting Systems']; if (k[i]) a.textContent = k[i]; }); }
+        if (ftCols[1]) { ftCols[1].querySelector('h4').textContent = 'Company'; ftCols[1].querySelectorAll('a').forEach((a,i) => { const k = ['About Us','Our Work','Pricing','FAQ']; if (k[i]) a.textContent = k[i]; }); }
+        if (ftCols[2]) { ftCols[2].querySelector('h4').textContent = 'Support'; ftCols[2].querySelectorAll('a').forEach((a,i) => { const k = ['Contact Us','FAQ','How We Work']; if (k[i]) a.textContent = k[i]; }); }
+        const ftBot = document.querySelectorAll('.ft-bot span');
+        if (ftBot[0]) ftBot[0].textContent = '\u00a9 2026 Nextra. All rights reserved.';
+        document.title = 'Nextra — Smart technology, fairly priced';
+    }
+
+    function setLang(lang) {
+        currentLang = lang;
+        localStorage.setItem('nextra-lang', lang);
+        const isAr = lang === 'ar';
+        document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+        document.documentElement.lang = isAr ? 'ar' : 'en';
+        document.body.classList.toggle('ar-lang', isAr);
+
+        document.querySelectorAll('#langToggle button').forEach(b => {
+            b.classList.toggle('active', b.dataset.lang === lang);
+        });
+
+        if (!isAr) { restoreOriginals(); return; }
+
+        // === ARABIC ===
+        const nl = document.getElementById('nl');
+        if (nl) {
+            const links = nl.querySelectorAll('a:not(.btn)');
+            const lbl = ['services','about','work','process','pricing'];
+            links.forEach((a,i) => { if (lbl[i]) a.textContent = TR.nav[lbl[i]]; });
+            const ctaBtn = nl.querySelector('a.btn');
+            if (ctaBtn) ctaBtn.textContent = TR.nav.touch;
+        }
+
+        const heroBadge = document.querySelector('.hero-badge');
+        if (heroBadge) { const nodes = heroBadge.childNodes; for (let i = nodes.length - 1; i >= 0; i--) { if (nodes[i].nodeType === 3 && nodes[i].textContent.trim()) { nodes[i].textContent = TR.hero.badge; break; } } }
+        setHeadline(document.querySelector('.hero h1'), TR.hero.h1a, TR.hero.h1b);
+        const hd = document.querySelector('.hero-desc'); if (hd) hd.textContent = TR.hero.desc;
+        const hCta = document.querySelector('.hero-cta a'); if (hCta) hCta.textContent = TR.hero.cta;
+
+        const pBadge = document.querySelector('.portal-badge'); if (pBadge) pBadge.textContent = TR.portal.badge;
+        setHeadline(document.querySelector('.portal-content h2'), TR.portal.h2a, TR.portal.h2b);
+        const pDesc = document.querySelector('.portal-content p'); if (pDesc) pDesc.textContent = TR.portal.desc;
+        const pCta = document.querySelector('.portal-content a.btn'); if (pCta) pCta.textContent = TR.portal.cta;
+
+        setHeadline(document.querySelector('#services .sh h2'), TR.services.h2a, TR.services.h2b);
+        const svcSub = document.querySelector('#services .sh p'); if (svcSub) svcSub.textContent = TR.services.sub;
+        const svcKeys = [['c1','c1d'],['c2','c2d'],['c3','c3d'],['c4','c4d'],['c5','c5d'],['c6','c6d']];
+        document.querySelectorAll('#services .svc').forEach((card,i) => { if (svcKeys[i]) { const h = card.querySelector('h3'); const p = card.querySelector('p'); if (h) h.textContent = TR.services[svcKeys[i][0]]; if (p) p.textContent = TR.services[svcKeys[i][1]]; } });
+
+        const abH2 = document.querySelector('#about .ab-txt h2'); if (abH2) abH2.innerHTML = TR.about.h2a + '<br>' + TR.about.h2b;
+        const abPs = document.querySelectorAll('#about .ab-txt > p');
+        if (abPs[0]) abPs[0].textContent = TR.about.p1;
+        if (abPs[1]) abPs[1].textContent = TR.about.p2;
+        const abChks = document.querySelectorAll('#about .ac-i');
+        const abChkK = ['f1','f2','f3','f4'];
+        abChks.forEach((el,i) => { if (abChkK[i]) el.childNodes[el.childNodes.length - 1].textContent = TR.about[abChkK[i]]; });
+        const fvs = document.querySelectorAll('.fc-v'); const fls = document.querySelectorAll('.fc-l');
+        const pvk = ['pv1','pv2','pv3']; const pdk = ['pd1','pd2','pd3'];
+        fvs.forEach((el,i) => { if (pvk[i]) el.textContent = TR.about[pvk[i]]; });
+        fls.forEach((el,i) => { if (pdk[i]) el.textContent = TR.about[pdk[i]]; });
+
+        setHeadline(document.querySelector('#portfolio .sh h2'), TR.portfolio.h2a, TR.portfolio.h2b);
+        const pfSub = document.querySelector('#portfolio .sh p'); if (pfSub) pfSub.textContent = TR.portfolio.sub;
+        const wkK = [['t1','n1','d1'],['t2','n2','d2'],['t3','n3','d3']];
+        document.querySelectorAll('#portfolio .wk').forEach((card,i) => { if (wkK[i]) { const tag = card.querySelector('.wk-tag'); const h = card.querySelector('h3'); const d = card.querySelector('.wk-desc'); if (tag) tag.textContent = TR.portfolio[wkK[i][0]]; if (h) h.textContent = TR.portfolio[wkK[i][1]]; if (d) d.textContent = TR.portfolio[wkK[i][2]]; } });
+
+        setHeadline(document.querySelector('#techScroll .sh h2'), TR.tech.h2a, TR.tech.h2b);
+        document.querySelectorAll('#techScroll .tc-slide').forEach((item,i) => { if (TR.tech.items[i]) { const tag = item.querySelector('.tc-tag'); const h = item.querySelector('h3'); const p = item.querySelector('.tc-body p'); if (tag) tag.textContent = TR.tech.items[i].tag; if (h) h.textContent = TR.tech.items[i].title; if (p) p.textContent = TR.tech.items[i].desc; } });
+
+        setHeadline(document.querySelector('#process .sh h2'), TR.process.h2a, TR.process.h2b);
+        const prSub = document.querySelector('#process .sh p'); if (prSub) prSub.textContent = TR.process.sub;
+        const stpK = [['s1','s1d'],['s2','s2d'],['s3','s3d']];
+        document.querySelectorAll('#process .stp').forEach((el,i) => { if (stpK[i]) { const h = el.querySelector('h3'); const p = el.querySelector('p'); if (h) h.textContent = TR.process[stpK[i][0]]; if (p) p.textContent = TR.process[stpK[i][1]]; } });
+
+        setHeadline(document.querySelector('#pricing .sh h2'), TR.pricing.h2a, TR.pricing.h2b);
+        const pcSub = document.querySelector('#pricing .sh p'); if (pcSub) pcSub.textContent = TR.pricing.sub;
+        const prcK = [
+            {nm:'p1',v:'v1',f:['f1','f2','f3','f4','f5'],b:'b1'},
+            {nm:'p2',v:'v2',f:['f6','f7','f8','f9','f10','f11'],b:'b1',badge:true},
+            {nm:'p3',v:'v3',f:['f12','f13','f14','f15','f16','f17'],b:'b2'}
+        ];
+        document.querySelectorAll('#pricing .prc-card').forEach((card,i) => { if (prcK[i]) {
+            const nm = card.querySelector('.prc-nm'); if (nm) nm.textContent = TR.pricing[prcK[i].nm];
+            const vl = card.querySelector('.prc-vl'); if (vl) vl.textContent = TR.pricing[prcK[i].v];
+            const ds = card.querySelector('.prc-ds'); if (ds) ds.textContent = TR.pricing[prcK[i].nm];
+            const ls = card.querySelectorAll('.prc-ls li'); prcK[i].f.forEach((fk,j) => { if (ls[j]) ls[j].textContent = TR.pricing[fk]; });
+            const btn = card.querySelector('.btn'); if (btn) btn.textContent = TR.pricing[prcK[i].b];
+            if (prcK[i].badge) { const bd = card.querySelector('.prc-bd'); if (bd) bd.textContent = TR.pricing.badge; }
+        } });
+
+        setHeadline(document.querySelector('#calculator .sh h2'), TR.calc.h2a, TR.calc.h2b);
+        const calcSub = document.querySelector('#calculator .sh p'); if (calcSub) calcSub.textContent = TR.calc.sub;
+        const calcSteps = document.querySelectorAll('.calc-step-title');
+        if (calcSteps[0]) calcSteps[0].childNodes[1].textContent = ' ' + TR.calc.step1;
+        if (calcSteps[1]) calcSteps[1].childNodes[1].textContent = ' ' + TR.calc.step2;
+        if (calcSteps[2]) calcSteps[2].childNodes[1].textContent = ' ' + TR.calc.step3;
+        const calcOptK = ['opt1','opt2','opt3','opt4'];
+        document.querySelectorAll('#calcType .calc-opt-name').forEach((el,i) => { if (calcOptK[i]) el.textContent = TR.calc[calcOptK[i]]; });
+        const calcFeatK = ['feat1','feat2','feat3','feat4','feat5','feat6','feat7','feat8'];
+        document.querySelectorAll('.calc-feat-name').forEach((el,i) => { if (calcFeatK[i]) el.textContent = TR.calc[calcFeatK[i]]; });
+        const calcSupK = ['sup1','sup2','sup3'];
+        document.querySelectorAll('#calcSupport .calc-opt-name').forEach((el,i) => { if (calcSupK[i]) el.textContent = TR.calc[calcSupK[i]]; });
+        const cSum = document.querySelector('.calc-sum-title'); if (cSum) cSum.textContent = TR.calc.summary;
+        const cLabel = document.querySelector('.calc-sum-total .label'); if (cLabel) cLabel.textContent = TR.calc.total;
+        const qBtn = document.getElementById('calcQuoteBtn'); if (qBtn) qBtn.textContent = TR.calc.quote;
+        const compare = document.querySelector('#calculator .calc-cta .bg'); if (compare) compare.textContent = TR.calc.compare;
+        refreshCalcNote();
+
+        setHeadline(document.querySelector('#faq .sh h2'), TR.faq.h2a, TR.faq.h2b);
+        const faqCats = document.querySelectorAll('#faq .faq-c h4');
+        const faqCatK = ['cat1','cat2','cat3','cat4','cat5','cat6'];
+        faqCats.forEach((el,i) => { if (faqCatK[i]) el.textContent = TR.faq[faqCatK[i]]; });
+        const faqItems = document.querySelectorAll('#faq .faq-i');
+        let faqIdx = 0;
+        for (let cat = 1; cat <= 6; cat++) { const qCount = cat <= 4 ? (cat === 1 ? 4 : cat === 2 ? 3 : cat === 3 ? 2 : 3) : 3; for (let q = 1; q <= qCount; q++) { const kq = 'q' + (faqIdx + 1); const ka = 'a' + (faqIdx + 1); if (faqItems[faqIdx]) { const btn = faqItems[faqIdx].querySelector('.faq-q'); const ans = faqItems[faqIdx].querySelector('.faq-a p'); const txt = TR.faq[kq]; if (btn && txt) { const aw = btn.querySelector('.aw'); if (aw) { btn.textContent = txt; btn.appendChild(aw); } } if (ans) ans.textContent = TR.faq[ka]; } faqIdx++; } }
+
+        setHeadline(document.querySelector('#contact .sh h2'), TR.contact.h2a, TR.contact.h2b);
+        const ctInfoH2 = document.querySelector('#contact .ct-info h2'); if (ctInfoH2) ctInfoH2.innerHTML = TR.contact.ha + '<br>' + TR.contact.hb;
+        const ctP = document.querySelector('#contact .ct-info > p'); if (ctP) ctP.textContent = TR.contact.p;
+        const ciLbs = document.querySelectorAll('#contact .ci-lb'); const ciVls = document.querySelectorAll('#contact .ci-vl');
+        if (ciLbs[0]) ciLbs[0].textContent = TR.contact.lb2;
+        if (ciVls[0]) ciVls[0].textContent = TR.contact.v2;
+        const fmLabels = document.querySelectorAll('#contactForm label');
+        const fmLabelK = ['fn','fe','fp','fs','fm'];
+        fmLabels.forEach((el,i) => { if (fmLabelK[i]) el.textContent = TR.contact[fmLabelK[i]]; });
+        const fn = document.getElementById('fn'); if (fn) fn.placeholder = TR.contact.pn;
+        const fe = document.getElementById('fe'); if (fe) fe.placeholder = TR.contact.pe;
+        const fp = document.getElementById('fp'); if (fp) fp.placeholder = TR.contact.pp;
+        const fm = document.getElementById('fm'); if (fm) fm.placeholder = TR.contact.pm;
+        const fs = document.getElementById('fs');
+        if (fs) { fs.options[0].textContent = TR.contact.sn; fs.options[1].textContent = TR.contact.s1; fs.options[2].textContent = TR.contact.s2; fs.options[3].textContent = TR.contact.s3; fs.options[4].textContent = TR.contact.s4; fs.options[5].textContent = TR.contact.s5; }
+        const submitBtn = document.getElementById('submitBtn'); if (submitBtn) submitBtn.textContent = TR.contact.btn;
+        const fErrors = document.querySelectorAll('#contactForm .fr .error');
+        if (fErrors.length) { const e = [TR.contact.err1, TR.contact.err2, TR.contact.err3, TR.contact.err4]; fErrors.forEach((el,i) => { if (e[i]) el.textContent = e[i]; }); }
+
+        setHeadline(document.querySelector('.cta h2'), TR.cta.h2a, TR.cta.h2b);
+        const ctaP = document.querySelector('.cta p'); if (ctaP) ctaP.textContent = TR.cta.p;
+        const ctaBtn = document.querySelector('.cta .btn'); if (ctaBtn) ctaBtn.textContent = TR.cta.btn;
+
+        const ftDesc = document.querySelector('.ft-br p'); if (ftDesc) ftDesc.textContent = TR.footer.desc;
+        const ftCols = document.querySelectorAll('.ft-col');
+        if (ftCols[0]) { ftCols[0].querySelector('h4').textContent = TR.footer.c1; ftCols[0].querySelectorAll('a').forEach((a,i) => { const k = ['c1a','c1b','c1c','c1d'][i]; if (k) a.textContent = TR.footer[k]; }); }
+        if (ftCols[1]) { ftCols[1].querySelector('h4').textContent = TR.footer.c2; ftCols[1].querySelectorAll('a').forEach((a,i) => { const k = ['c2a','c2b','c2c','c2d'][i]; if (k) a.textContent = TR.footer[k]; }); }
+        if (ftCols[2]) { ftCols[2].querySelector('h4').textContent = TR.footer.c3; ftCols[2].querySelectorAll('a').forEach((a,i) => { const k = ['c3a','c3b','c3c'][i]; if (k) a.textContent = TR.footer[k]; }); }
+        const ftBot = document.querySelectorAll('.ft-bot span');
+        if (ftBot[0]) ftBot[0].textContent = TR.footer.copy;
+
+        document.title = 'نيكسترا — حلول ذكية بأسعار عادلة';
+    }
+
+    // Init language
+    setLang(currentLang);
+
+    // Toggle listener
+    document.querySelectorAll('#langToggle button').forEach(btn => {
+        btn.addEventListener('click', () => setLang(btn.dataset.lang));
+    });
+
+    // CURSOR GLOW
+    const cg = document.getElementById('cg');
+    document.addEventListener('mousemove', e => { cg.style.left = e.clientX + 'px'; cg.style.top = e.clientY + 'px'; });
+
+    // PIGMENT MOTES
+    const pc = document.getElementById('particles');
+    for (let i = 0; i < 25; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%';
+        const s = Math.random() * 2.5 + 1;
+        p.style.width = p.style.height = s + 'px';
+        p.style.animationDuration = Math.random() * 20 + 15 + 's';
+        p.style.animationDelay = Math.random() * 20 + 's';
+        pc.appendChild(p);
+    }
+
+    // NAV SCROLL
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // MOBILE MENU
+    const mb = document.getElementById('mb');
+    const nl = document.getElementById('nl');
+    mb.addEventListener('click', () => {
+        const o = nl.classList.toggle('active');
+        mb.setAttribute('aria-expanded', o);
+    });
+    nl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nl.classList.remove('active'); mb.setAttribute('aria-expanded', 'false'); }));
+
+    // SMOOTH SCROLL
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            e.preventDefault();
+            const t = document.querySelector(a.getAttribute('href'));
+            if (t) t.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+        });
+    });
+
+    // FAQ
+    document.querySelectorAll('.faq-q').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const item = btn.parentElement;
+            const wasOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-i.open').forEach(i => i.classList.remove('open'));
+            if (!wasOpen) item.classList.add('open');
+            btn.setAttribute('aria-expanded', !wasOpen);
+        });
+    });
+
+    // ===== SCOPE CALCULATOR =====
+    const calcType = document.getElementById('calcType');
+    const calcFeats = document.getElementById('calcFeats');
+    const calcSupport = document.getElementById('calcSupport');
+    const calcItems = document.getElementById('calcItems');
+    const calcTotal = document.getElementById('calcTotal');
+    const calcScale = document.getElementById('calcScale');
+    const calcNote = document.getElementById('calcNote');
+    const calcQuoteBtn = document.getElementById('calcQuoteBtn');
+    const SCORE_MAX = 37;
+
+    function refreshCalcNote() {
+        const score = calcTotal ? parseInt(calcTotal.textContent, 10) : 1;
+        if (calcNote) calcNote.textContent = (currentLang === 'ar' ? 'المقياس ' + score + '/10 — السعر الدقيق بعد استشارة مجانية.' : 'Scope ' + score + '/10 — exact price after a free consultation, no commitment.');
+    }
+
+    function calcUpdate() {
+        let total = 0;
+        const items = [];
+
+        const typeInput = calcType.querySelector('input:checked');
+        if (typeInput) {
+            const w = parseInt(typeInput.value, 10);
+            const name = typeInput.closest('.calc-opt').querySelector('.calc-opt-name').textContent;
+            total += w;
+            items.push({ name: name, w: w });
+        }
+
+        calcFeats.querySelectorAll('input:checked').forEach(inp => {
+            const w = parseInt(inp.value, 10);
+            const name = inp.closest('.calc-feat').querySelector('.calc-feat-name').textContent;
+            total += w;
+            items.push({ name: name, w: w });
+        });
+
+        const supInput = calcSupport.querySelector('input:checked');
+        if (supInput) {
+            const w = parseInt(supInput.value, 10);
+            const name = supInput.closest('.calc-opt').querySelector('.calc-opt-name').textContent;
+            if (w > 0) { total += w; items.push({ name: name, w: w }); }
+            else items.push({ name: name, w: 0 });
+        }
+
+        const score = Math.max(1, Math.min(10, Math.round(total / SCORE_MAX * 10)));
+        const inc = currentLang === 'ar' ? TR.calc.included : 'Included';
+
+        calcItems.innerHTML = items.map(it =>
+            '<div class="calc-sum-row"><span class="name"><span class="dot"></span>' + it.name + '</span><span class="price">' + (it.w > 0 ? '+' + it.w : inc) + '</span></div>'
+        ).join('');
+
+        calcScale.innerHTML = Array.from({ length: 10 }, (_, i) => '<i class="' + (i < score ? 'on' : '') + '"></i>').join('');
+        calcTotal.textContent = score;
+        refreshCalcNote();
+    }
+
+    calcType.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('change', () => {
+            calcType.querySelectorAll('.calc-opt').forEach(o => o.classList.remove('active'));
+            inp.closest('.calc-opt').classList.add('active');
+            calcUpdate();
+        });
+    });
+    calcFeats.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('change', calcUpdate);
+    });
+    calcSupport.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('change', () => {
+            calcSupport.querySelectorAll('.calc-opt').forEach(o => o.classList.remove('active'));
+            inp.closest('.calc-opt').classList.add('active');
+            calcUpdate();
+        });
+    });
+
+    if (calcQuoteBtn) {
+        calcQuoteBtn.addEventListener('click', e => {
+            e.preventDefault();
+            const typeInput = calcType.querySelector('input:checked');
+            const typeName = typeInput ? typeInput.closest('.calc-opt').querySelector('.calc-opt-name').textContent : '';
+            const feats = [];
+            calcFeats.querySelectorAll('input:checked').forEach(inp => {
+                feats.push(inp.closest('.calc-feat').querySelector('.calc-feat-name').textContent);
+            });
+            const score = calcTotal ? calcTotal.textContent : '1';
+            const msg = 'Project: ' + typeName + '\nFeatures: ' + (feats.join(', ') || 'None') + '\nScope: ' + score + '/10';
+            const msgField = document.getElementById('fm');
+            if (msgField) msgField.value = msg;
+            const serviceSelect = document.getElementById('fs');
+            if (serviceSelect) {
+                const map = { '2': 'web', '4': 'mobile', '6': 'web', '9': 'other' };
+                const target = map[typeInput ? typeInput.value : ''];
+                if (target) serviceSelect.value = target;
+            }
+            document.getElementById('contact').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        });
+    }
+
+    calcUpdate();
+
+    // CONTACT FORM — Formspree
+    const form = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const formStatus = document.getElementById('formStatus');
+    if (form) {
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            form.querySelectorAll('.fr').forEach(f => f.classList.remove('invalid'));
+            let valid = true;
+            const name = form.querySelector('#fn');
+            const email = form.querySelector('#fe');
+            const phone = form.querySelector('#fp');
+            const message = form.querySelector('#fm');
+            const service = form.querySelector('#fs');
+            if (!name.value.trim()) { name.closest('.fr').classList.add('invalid'); valid = false; }
+            if (!email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) { email.closest('.fr').classList.add('invalid'); valid = false; }
+            if (phone.value.trim() && !/^[+]?[\d\s()-]{7,}$/.test(phone.value)) { phone.closest('.fr').classList.add('invalid'); valid = false; }
+            if (!message.value.trim()) { message.closest('.fr').classList.add('invalid'); valid = false; }
+            if (!service.value) { valid = false; }
+            if (!valid) return;
+            submitBtn.disabled = true;
+            submitBtn.textContent = (currentLang === 'ar') ? TR.contact.sending : 'Sending...';
+            try {
+                const resp = await fetch('https://formspree.io/f/xpzvgqjb', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name: name.value, email: email.value, phone: phone.value, service: service.value, message: message.value })
+                });
+                if (resp.ok) {
+                    formStatus.className = 'form-status success';
+                    formStatus.textContent = (currentLang === 'ar') ? TR.contact.sent : 'Message sent successfully! We\'ll get back to you soon.';
+                    form.reset();
+                } else {
+                    throw new Error('Server error');
+                }
+            } catch (err) {
+                formStatus.className = 'form-status error-msg';
+                formStatus.textContent = (currentLang === 'ar') ? TR.contact.fail : 'Failed to send message. Please try again or email us directly at hello@nextra.tech';
+            }
+            submitBtn.disabled = false;
+            submitBtn.textContent = (currentLang === 'ar') ? TR.contact.btn : 'Lift Your Project';
+            setTimeout(() => { formStatus.className = 'form-status'; }, 6000);
+        });
+    }
+
+    // ===== MARBLING PORTAL =====
+    const portalWrap = document.getElementById('portal');
+    const portalCanvas = document.getElementById('portalCanvas');
+    const portalContent = document.getElementById('portalContent');
+    if (portalWrap && portalCanvas) {
+        const ctx = portalCanvas.getContext('2d');
+        let W = 0, H = 0, COLS = 0, ROWS = 0, cellW = 0, cellH = 0;
+        const CELL = 16;
+        const PAL = [null, [52,87,196], [201,163,60], [201,79,124], [236,231,219]];
+
+        function sizePortal() {
+            W = portalCanvas.width = Math.floor(window.innerWidth);
+            H = portalCanvas.height = Math.floor(window.innerHeight);
+            COLS = Math.max(40, Math.floor(W / CELL));
+            ROWS = Math.max(24, Math.floor(H / CELL));
+            cellW = W / COLS; cellH = H / ROWS;
+        }
+        sizePortal();
+
+        let grid = [];
+        function initGrid() {
+            grid = [];
+            for (let r = 0; r < ROWS; r++) grid.push(new Uint8Array(COLS));
+            const drops = [
+                {fx:0.5, fy:0.34, fr:0.16, k:1},
+                {fx:0.4, fy:0.6, fr:0.13, k:2},
+                {fx:0.66, fy:0.48, fr:0.11, k:3},
+                {fx:0.31, fy:0.2, fr:0.09, k:4},
+                {fx:0.72, fy:0.26, fr:0.08, k:1},
+                {fx:0.58, fy:0.78, fr:0.1, k:2}
+            ];
+            drops.forEach(d => {
+                const dc = Math.round(d.fx * COLS), dr = Math.round(d.fy * ROWS), rad = Math.max(2, Math.round(d.fr * COLS));
+                for (let r = Math.max(0, dr - rad); r <= Math.min(ROWS - 1, dr + rad); r++) {
+                    for (let c = Math.max(0, dc - rad); c <= Math.min(COLS - 1, dc + rad); c++) {
+                        const dx = (c - dc) / rad, dy = (r - dr) / rad;
+                        if (dx * dx + dy * dy <= 1 && Math.random() < 0.9) grid[r][c] = d.k;
+                    }
+                }
+            });
+        }
+        initGrid();
+        window.addEventListener('resize', () => { sizePortal(); initGrid(); });
+
+        function drawComb(cx, strength, dir) {
+            for (let r = 0; r < ROWS; r++) {
+                if (cx < 0 || cx >= COLS) continue;
+                if (grid[r][cx] !== 0) {
+                    const stop = dir > 0 ? Math.min(COLS - 1, cx + Math.round(strength)) : Math.max(0, cx - Math.round(strength));
+                    for (let c = cx + dir; dir > 0 ? c <= stop : c >= stop; c += dir) grid[r][c] = grid[r][cx];
+                } else {
+                    for (let s = 1; s <= Math.round(strength); s++) {
+                        const cc = cx + dir * s;
+                        if (cc < 0 || cc >= COLS) break;
+                        if (grid[r][cc] !== 0) { grid[r][cx] = grid[r][cc]; break; }
+                    }
+                }
+            }
+        }
+
+        let sweep = null;
+        const passes = [
+            {from:0.12, to:0.8, strength:0.1, dir:1},
+            {from:0.86, to:0.2, strength:0.15, dir:-1},
+            {from:0.14, to:0.72, strength:0.06, dir:1}
+        ];
+        const donePass = [false, false, false];
+
+        function startPass(i) {
+            const p = passes[i];
+            sweep = { col: Math.round(p.from * COLS), toCol: Math.round(p.to * COLS), dir: p.dir, strength: p.strength };
+            donePass[i] = true;
+        }
+        function advanceSweep() {
+            if (!sweep) return;
+            drawComb(sweep.col, sweep.strength * COLS, sweep.dir);
+            sweep.col += sweep.dir;
+            if (sweep.dir > 0 ? sweep.col > sweep.toCol : sweep.col < sweep.toCol) sweep = null;
+        }
+
+        function render() {
+            ctx.fillStyle = '#0e1317';
+            ctx.fillRect(0, 0, W, H);
+            const rad = Math.max(1, cellW * 0.56);
+            for (let r = 0; r < ROWS; r++) {
+                const row = grid[r];
+                for (let c = 0; c < COLS; c++) {
+                    const k = row[c];
+                    if (k === 0) continue;
+                    const col = PAL[k];
+                    ctx.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0.92)';
+                    ctx.beginPath();
+                    ctx.arc(c * cellW + cellW / 2, r * cellH + cellH / 2, rad, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            const vcx = W / 2, vcy = H / 2;
+            const vg = ctx.createRadialGradient(vcx, vcy, Math.min(W, H) * 0.3, vcx, vcy, Math.max(W, H) * 0.75);
+            vg.addColorStop(0, 'rgba(14,19,23,0)');
+            vg.addColorStop(1, 'rgba(14,19,23,0.72)');
+            ctx.fillStyle = vg;
+            ctx.fillRect(0, 0, W, H);
+        }
+
+        let portalPct = 0;
+        let portalVisible = true;
+
+        if (prefersReducedMotion) {
+            startPass(0); for (let i = 0; i < COLS && sweep; i++) advanceSweep();
+            startPass(1); for (let i = 0; i < COLS && sweep; i++) advanceSweep();
+            render();
+            if (portalContent) portalContent.classList.add('visible');
+        } else {
+            requestAnimationFrame(function loop() {
+                advanceSweep();
+                if (portalVisible) render();
+                requestAnimationFrame(loop);
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            const rect = portalWrap.getBoundingClientRect();
+            const total = portalWrap.offsetHeight - window.innerHeight;
+            portalPct = total > 0 ? Math.max(0, Math.min(1, -rect.top / total)) : 0;
+            if (portalPct > 0.12 && !donePass[0]) startPass(0);
+            if (portalPct > 0.35 && !donePass[1]) startPass(1);
+            if (portalPct > 0.6 && !donePass[2]) startPass(2);
+            if (portalContent) portalContent.classList.toggle('visible', portalPct > 0.55 && portalPct < 0.9);
+        }, { passive: true });
+
+        let lastCombCx = -1;
+        portalWrap.addEventListener('pointermove', e => {
+            if (prefersReducedMotion || e.pointerType !== 'mouse') return;
+            const rect = portalWrap.getBoundingClientRect();
+            const fx = (e.clientX - rect.left) / rect.width;
+            const cx = Math.floor(fx * COLS);
+            if (cx >= 0 && cx < COLS && Math.abs(cx - lastCombCx) > 1) {
+                drawComb(cx, Math.max(3, Math.round(COLS * 0.02)), 1);
+                lastCombCx = cx;
+            }
+        });
+
+        const pObs = new IntersectionObserver(entries => {
+            entries.forEach(entry => { portalVisible = entry.isIntersecting; });
+        }, { threshold: 0.05 });
+        pObs.observe(portalWrap);
+    }
+
+    // SCROLL PROGRESS BAR
+    const scrollBar = document.getElementById('scrollProgress');
+    if (scrollBar) {
+        window.addEventListener('scroll', () => {
+            const h = document.documentElement.scrollHeight - window.innerHeight;
+            scrollBar.style.width = h > 0 ? (window.scrollY / h * 100) + '%' : '0%';
+        }, { passive: true });
+    }
+
+    // 3D TILT CARDS
+    if (!prefersReducedMotion) {
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            const shine = card.querySelector('.tilt-shine');
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width;
+                const y = (e.clientY - rect.top) / rect.height;
+                const rotateX = (y - 0.5) * -12;
+                const rotateY = (x - 0.5) * 12;
+                card.style.transform = 'perspective(900px) translateY(-8px) rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg)';
+                card.style.boxShadow = '0 20px 50px rgba(0,0,0,.35), 0 8px 20px rgba(201,163,60,.08)';
+                if (shine) {
+                    shine.style.setProperty('--mx', (x * 100) + '%');
+                    shine.style.setProperty('--my', (y * 100) + '%');
+                }
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+                card.style.boxShadow = '';
+            });
+        });
+    }
+
+    // PORTFOLIO VIDEO
+    document.querySelectorAll('.wk[data-video]').forEach(card => {
+        const video = card.querySelector('video');
+        const btn = card.querySelector('.wk-play');
+        let loaded = false;
+        function loadVideo() {
+            if (!loaded && video && card.dataset.video) {
+                video.src = card.dataset.video;
+                video.load();
+                loaded = true;
+            }
+        }
+        if (video) {
+            card.addEventListener('mouseenter', () => {
+                loadVideo();
+                video.play().catch(() => {});
+                if (btn) btn.classList.add('playing');
+            });
+            card.addEventListener('mouseleave', () => {
+                video.pause();
+                video.currentTime = 0;
+                if (btn) btn.classList.remove('playing');
+            });
+            if (btn) {
+                btn.addEventListener('click', e => {
+                    e.stopPropagation();
+                    loadVideo();
+                    if (video.paused) {
+                        video.play().catch(() => {});
+                        btn.classList.add('playing');
+                    } else {
+                        video.pause();
+                        btn.classList.remove('playing');
+                    }
+                });
+            }
+        }
+    });
+
+    // GSAP
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+
+        if (!prefersReducedMotion) {
+        const heroTL = gsap.timeline({ delay: 0.15 });
+        heroTL
+            .from('.hero-badge', { y: 30, opacity: 0, duration: 0.8, ease: 'power3.out' })
+            .fromTo('.hero h1', { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1.1, ease: 'power3.out' }, '-=0.4')
+            .from('.hero-desc', { y: 25, opacity: 0, duration: 0.7, ease: 'power3.out' }, '-=0.5')
+            .from('.hero-cta', { scale: 0.9, opacity: 0, duration: 0.6, ease: 'power3.out' }, '-=0.35')
+            .from('.pig', { scale: 0.85, opacity: 0, duration: 1.4, stagger: 0.2, ease: 'power2.out' }, 0);
+
+        document.querySelectorAll('.sh h2').forEach(h2 => {
+            gsap.fromTo(h2, { clipPath: 'inset(0 0 100% 0)' }, {
+                clipPath: 'inset(0 0 0% 0)', duration: 0.9, ease: 'power3.out',
+                scrollTrigger: { trigger: h2, start: 'top 88%', once: true }
+            });
+        });
+
+        document.querySelectorAll('.sh p').forEach(p => {
+            gsap.from(p, { y: 20, opacity: 0, duration: 0.6, ease: 'power2.out',
+                scrollTrigger: { trigger: p, start: 'top 90%', once: true }
+            });
+        });
+
+        document.querySelectorAll('#services .svc').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transition = 'opacity 0.7s ease';
+            ScrollTrigger.create({
+                trigger: card, start: 'top 88%', once: true,
+                onEnter: () => { card.style.opacity = '1'; }
+            });
+        });
+
+        document.querySelectorAll('.wk').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transition = 'opacity 0.8s ease';
+            ScrollTrigger.create({
+                trigger: card, start: 'top 88%', once: true,
+                onEnter: () => { card.style.opacity = '1'; }
+            });
+            const vid = card.querySelector('video');
+            if (vid) {
+                gsap.fromTo(vid, { scale: 1.15 }, {
+                    scale: 1, ease: 'none',
+                    scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: 1 }
+                });
+            }
+        });
+
+        const abVis = document.querySelector('.ab-vis');
+        if (abVis) {
+            const fcs = abVis.querySelectorAll('.fc');
+            fcs.forEach((fc, i) => {
+                gsap.to(fc, {
+                    y: (i % 2 === 0 ? -30 : -20) - i * 10,
+                    ease: 'none',
+                    scrollTrigger: { trigger: abVis, start: 'top bottom', end: 'bottom top', scrub: 1 }
+                });
+            });
+            const abTxt = document.querySelector('.ab-txt');
+            if (abTxt) {
+                gsap.from(abTxt, { x: 40, opacity: 0, duration: 0.8, ease: 'power3.out', clearProps: 'transform,opacity',
+                    scrollTrigger: { trigger: abTxt, start: 'top 85%', once: true }
+                });
+            }
+            gsap.from(abVis, { x: -40, opacity: 0, duration: 0.8, ease: 'power3.out', clearProps: 'transform,opacity',
+                scrollTrigger: { trigger: abVis, start: 'top 85%', once: true }
+            });
+        }
+
+        const stps = document.querySelectorAll('#process .stp');
+        if (stps.length) {
+            stps.forEach((el, i) => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.6s ease ' + (i * 0.15) + 's';
+                ScrollTrigger.create({
+                    trigger: '#process', start: 'top 80%', once: true,
+                    onEnter: () => { el.style.opacity = '1'; }
+                });
+            });
+        }
+
+        document.querySelectorAll('#pricing .prc-card').forEach((c, i) => {
+            c.style.opacity = '0';
+            c.style.transition = 'opacity 0.6s ease ' + (i * 0.1) + 's';
+            ScrollTrigger.create({
+                trigger: '#pricing .prc-grid', start: 'top 85%', once: true,
+                onEnter: () => { c.style.opacity = '1'; }
+            });
+        });
+
+        const ctInfo = document.querySelector('#contact .ct-info');
+        const ctFm = document.querySelector('#contact .ct-fm');
+        if (ctInfo) gsap.from(ctInfo, { x: -40, opacity: 0, duration: 0.8, ease: 'power3.out', clearProps: 'transform,opacity',
+            scrollTrigger: { trigger: '#contact', start: 'top 80%', once: true }
+        });
+        if (ctFm) gsap.from(ctFm, { x: 40, opacity: 0, duration: 0.8, ease: 'power3.out', clearProps: 'transform,opacity',
+            scrollTrigger: { trigger: '#contact', start: 'top 80%', once: true }
+        });
+
+        const faqItems = document.querySelectorAll('.faq-i');
+        if (faqItems.length) {
+            gsap.from(faqItems, { y: 20, opacity: 0, duration: 0.4, stagger: 0.05, ease: 'power2.out',
+                scrollTrigger: { trigger: '#faq', start: 'top 80%', once: true }
+            });
+        }
+
+        document.querySelectorAll('.calc-step').forEach(s => {
+            gsap.from(s, { y: 30, opacity: 0, duration: 0.6, ease: 'power2.out',
+                scrollTrigger: { trigger: s, start: 'top 88%', once: true }
+            });
+        });
+        const calcSum = document.querySelector('.calc-summary');
+        if (calcSum) {
+            gsap.from(calcSum, { y: 40, opacity: 0, duration: 0.7, ease: 'power3.out',
+                scrollTrigger: { trigger: calcSum, start: 'top 88%', once: true }
+            });
+        }
+        }
+
+        // TECH CAROUSEL
+        const tcTrack = document.getElementById('tcTrack');
+        const tcDots = document.getElementById('tcDots');
+        const tcPrev = document.getElementById('tcPrev');
+        const tcNext = document.getElementById('tcNext');
+        if (tcTrack && tcDots) {
+            const slides = tcTrack.querySelectorAll('.tc-slide');
+            const count = slides.length;
+            let current = 0;
+            let autoTimer = null;
+
+            for (let i = 0; i < count; i++) {
+                const dot = document.createElement('button');
+                dot.className = 'tc-dot' + (i === 0 ? ' active' : '');
+                dot.setAttribute('aria-label', 'Slide ' + (i + 1));
+                dot.addEventListener('click', () => goTo(i));
+                tcDots.appendChild(dot);
+            }
+            const dots = tcDots.querySelectorAll('.tc-dot');
+
+            function goTo(idx) {
+                current = ((idx % count) + count) % count;
+                const viewport = document.getElementById('tcViewport');
+                const slideW = slides[0].offsetWidth + 24;
+                const vpW = viewport.offsetWidth;
+                const offset = (current * slideW) - (vpW / 2) + (slides[0].offsetWidth / 2);
+                tcTrack.style.transform = 'translateX(' + (-offset) + 'px)';
+                slides.forEach((s, i) => {
+                    s.classList.remove('active', 'peek');
+                    if (i === current) s.classList.add('active');
+                    else if (Math.abs(i - current) === 1) s.classList.add('peek');
+                });
+                dots.forEach((d, i) => d.classList.toggle('active', i === current));
+                resetAuto();
+            }
+            function next() { goTo(current + 1); }
+            function prev() { goTo(current - 1); }
+            function resetAuto() { clearInterval(autoTimer); autoTimer = setInterval(next, 5000); }
+
+            if (tcNext) tcNext.addEventListener('click', next);
+            if (tcPrev) tcPrev.addEventListener('click', prev);
+
+            let touchStartX = 0, touchDelta = 0;
+            const vp = document.getElementById('tcViewport');
+            if (vp) {
+                vp.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; touchDelta = 0; }, { passive: true });
+                vp.addEventListener('touchmove', e => { touchDelta = e.touches[0].clientX - touchStartX; }, { passive: true });
+                vp.addEventListener('touchend', () => {
+                    if (Math.abs(touchDelta) > 50) { touchDelta > 0 ? prev() : next(); }
+                }, { passive: true });
+            }
+
+            if (document.documentElement.dir === 'rtl') {
+                if (tcPrev) tcPrev.querySelector('svg').innerHTML = '<path d="M9 18l6-6-6-6"/>';
+                if (tcNext) tcNext.querySelector('svg').innerHTML = '<path d="M15 18l-6-6 6-6"/>';
+            }
+
+            goTo(0);
+            window.addEventListener('resize', () => goTo(current), { passive: true });
+        }
+
+        // HERO PARALLAX
+        if (!prefersReducedMotion) {
+            const heroEl = document.getElementById('home');
+            const heroContent = document.querySelector('.hero-content');
+            if (heroEl && heroContent) {
+                gsap.to(heroContent, {
+                    y: -80, opacity: 0, ease: 'none',
+                    scrollTrigger: { trigger: heroEl, start: 'top top', end: 'bottom top', scrub: 0.5 }
+                });
+            }
+        }
+    }
+
+});
+</script>
+</body>
+</html>

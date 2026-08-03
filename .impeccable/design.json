@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-02T12:45:00Z",
+  "title": "Design System: Nextra — Ebru",
+  "extensions": {
+    "colorMeta": {
+      "ink-bath":       { "role": "neutral", "displayName": "Ink Bath",        "canonical": "#0e1317", "tonalRamp": ["#05080a", "#0a0e11", "#0e1317", "#12191e", "#172027", "#1c262d", "#22303a", "#3b4a53"] },
+      "ink-bath-2":     { "role": "neutral", "displayName": "Ink Bath 2",      "canonical": "#12191e", "tonalRamp": ["#05080a", "#0a0e11", "#0e1317", "#12191e", "#172027", "#1c262d", "#22303a", "#3b4a53"] },
+      "ink-bath-3":     { "role": "neutral", "displayName": "Ink Bath 3",      "canonical": "#172027", "tonalRamp": ["#05080a", "#0a0e11", "#0e1317", "#12191e", "#172027", "#1c262d", "#22303a", "#3b4a53"] },
+      "ultramarine":    { "role": "primary", "displayName": "Ultramarine",     "canonical": "#3457c4", "tonalRamp": ["#0d1633", "#15214f", "#1e2f74", "#2a41a0", "#3457c4", "#5b7fe0", "#8ba6ec", "#b8c7f5"] },
+      "ultramarine-light": { "role": "primary", "displayName": "Ultramarine Light", "canonical": "#5b7fe0", "tonalRamp": ["#0d1633", "#15214f", "#1e2f74", "#2a41a0", "#3457c4", "#5b7fe0", "#8ba6ec", "#b8c7f5"] },
+      "gold":           { "role": "secondary", "displayName": "Gold",          "canonical": "#c9a33c", "tonalRamp": ["#241d08", "#3d3210", "#5c4b19", "#847026", "#c9a33c", "#ddb63f", "#e9cf7a", "#f4e5b0"] },
+      "gold-light":     { "role": "secondary", "displayName": "Gold Light",    "canonical": "#ddb63f", "tonalRamp": ["#241d08", "#3d3210", "#5c4b19", "#847026", "#c9a33c", "#ddb63f", "#e9cf7a", "#f4e5b0"] },
+      "rose":           { "role": "tertiary", "displayName": "Rose",           "canonical": "#c94f7c", "tonalRamp": ["#2a0e1a", "#3f1526", "#5a1e36", "#8c2f51", "#c94f7c", "#dd6f96", "#e89bb6", "#f2c3d4"] },
+      "cream-ink":      { "role": "neutral", "displayName": "Cream Ink",       "canonical": "#ece7db", "tonalRamp": ["#1d1710", "#4a4337", "#6f6657", "#9a907e", "#c3b9a8", "#ece7db", "#f4eddc", "#fcf7ea"] },
+      "ink":            { "role": "neutral", "displayName": "Ink",             "canonical": "#1d1710", "tonalRamp": ["#0c0905", "#1d1710", "#332a1e", "#4a3f2e", "#61553f", "#786b51", "#8f8165", "#a69779"] },
+      "muted":          { "role": "neutral", "displayName": "Muted",           "canonical": "#a9b0ab", "tonalRamp": ["#232a26", "#3b453f", "#556059", "#7b877f", "#a9b0ab", "#c0c6c1", "#d6dad6", "#ecefec"] },
+      "paper":          { "role": "neutral", "displayName": "Paper",           "canonical": "#f4eddc", "tonalRamp": ["#1d1710", "#4a4337", "#6f6657", "#9a907e", "#c3b9a8", "#f4eddc", "#f8f3e7", "#fcf7ea"] },
+      "paper-light":    { "role": "neutral", "displayName": "Paper Light",     "canonical": "#fcf7ea", "tonalRamp": ["#1d1710", "#4a4337", "#6f6657", "#9a907e", "#c3b9a8", "#f4eddc", "#f8f3e7", "#fcf7ea"] },
+      "error":          { "role": "neutral", "displayName": "Error",           "canonical": "#b3261e", "tonalRamp": ["#2e0605", "#4c0b09", "#6e110e", "#961c17", "#b3261e", "#d05348", "#e5968c", "#f2c7c1"] }
+    },
+    "typographyMeta": {
+      "display":   { "displayName": "Display",   "purpose": "Hero headline only — the sheet." },
+      "headline":  { "displayName": "Headline",  "purpose": "Every section heading, centered, with a gold accent span." },
+      "title":     { "displayName": "Title",     "purpose": "Card and sub-title scale." },
+      "body":      { "displayName": "Body",      "purpose": "Paragraphs, muted on dark." },
+      "label":     { "displayName": "Label",     "purpose": "Step markers, eyebrows, form labels; Cairo in Arabic." }
+    },
+    "shadows": [
+      { "name": "pigment",     "value": "0 10px 34px rgba(0,0,0,0.22)",     "purpose": "Resting cards in the bath." },
+      { "name": "lifted",      "value": "0 16px 44px rgba(0,0,0,0.28)",     "purpose": "Card hover, translateY(-6px)." },
+      { "name": "gold-glow",   "value": "0 10px 28px rgba(201,163,60,0.26)", "purpose": "Primary buttons — the only colored glow." },
+      { "name": "paper-lift",  "value": "0 24px 60px rgba(0,0,0,0.35)",     "purpose": "Cream paper sheets above the bath." },
+      { "name": "chip-float",  "value": "0 12px 34px rgba(0,0,0,0.3)",      "purpose": "Plan/Build/Launch chips over the about visual." }
+    ],
+    "motion": [
+      { "name": "ease-out",     "value": "cubic-bezier(.2,.7,.2,1)",    "purpose": "Default easing for state transitions and reveals." },
+      { "name": "ease-spring",  "value": "cubic-bezier(.34,1.5,.64,1)", "purpose": "Playful scale (hover play buttons)." },
+      { "name": "t-micro",      "value": "150ms",                       "purpose": "Active presses." },
+      { "name": "t-fast",       "value": "250ms",                       "purpose": "Hover transitions." },
+      { "name": "t-std",        "value": "350ms",                       "purpose": "State transitions, carousel slide." },
+      { "name": "comb-sweep",   "value": "canvas rAF, gated on prefers-reduced-motion", "purpose": "The one authored moment: portal comb sweep." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "600px", "purpose": "Stack process cards, collapse footer, portal 220vh." },
+      { "name": "md", "value": "900px", "purpose": "Mobile nav overlay, about/contact to one column." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The gold pigment. Every conversion action in the system.",
+      "html": "<button class=\"ds-btn\">Lift Your Idea</button>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; gap:.5rem; font-family:Manrope,system-ui,sans-serif; font-weight:700; font-size:1rem; padding:.9rem 2.1rem; border-radius:99px; border:none; cursor:pointer; background:#c9a33c; color:#1d1710; box-shadow:0 10px 28px rgba(201,163,60,.26); transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s cubic-bezier(.2,.7,.2,1); } .ds-btn:hover { transform:translateY(-2px); box-shadow:0 16px 40px rgba(201,163,60,.38); } .ds-btn:active { transform:scale(.97); } .ds-btn:focus-visible { outline:2px solid #ece7db; outline-offset:3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action — cream ink with a hairline border that turns gold.",
+      "html": "<button class=\"ds-ghost\">How pricing works</button>",
+      "css": ".ds-ghost { display:inline-flex; align-items:center; gap:.5rem; font-family:Manrope,system-ui,sans-serif; font-weight:700; font-size:1rem; padding:.9rem 2.1rem; border-radius:99px; background:transparent; color:#ece7db; border:1.5px solid rgba(236,231,219,.12); cursor:pointer; transition:border-color .35s, color .35s; } .ds-ghost:hover { border-color:#c9a33c; color:#c9a33c; } .ds-ghost:focus-visible { outline:2px solid #c9a33c; outline-offset:3px; }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Paper-light fill on a cream paper sheet; gold focus ring.",
+      "html": "<label class=\"ds-lbl\">Email Address<input class=\"ds-input\" type=\"email\" placeholder=\"you@example.com\"></label>",
+      "css": ".ds-lbl { display:block; font-family:Manrope,system-ui,sans-serif; font-size:.84rem; font-weight:700; color:rgba(29,23,16,.78); margin-bottom:.4rem; } .ds-input { width:100%; padding:.85rem 1rem; background:#fcf7ea; border:1px solid rgba(29,23,16,.22); border-radius:12px; font-family:inherit; font-size:.94rem; color:#1d1710; outline:none; margin-top:.4rem; transition:border-color .25s, box-shadow .25s; } .ds-input::placeholder { color:rgba(29,23,16,.42); } .ds-input:focus { border-color:#c9a33c; box-shadow:0 0 0 3px rgba(201,163,60,.18); }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Translucent bath surface with a hairline border; lifts on hover.",
+      "html": "<div class=\"ds-card\"><h3 style=\"margin-bottom:.5rem\">Listen</h3><p style=\"color:#a9b0ab;font-size:.92rem\">A free consultation.</p></div>",
+      "css": ".ds-card { background:rgba(236,231,219,.035); border:1px solid rgba(236,231,219,.12); border-radius:18px; padding:2.25rem; box-shadow:0 10px 34px rgba(0,0,0,.22); transition:transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s, box-shadow .35s; } .ds-card h3 { font-family:Sora,system-ui,sans-serif; color:#ece7db; } .ds-card:hover { transform:translateY(-6px); border-color:rgba(201,163,60,.38); box-shadow:0 16px 44px rgba(0,0,0,.28); }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Gold-tinted tag for badges and labels.",
+      "html": "<span class=\"ds-chip\">Artificial Intelligence</span>",
+      "css": ".ds-chip { display:inline-block; padding:.25rem .7rem; background:rgba(201,163,60,.16); border:1px solid rgba(201,163,60,.3); border-radius:99px; font-family:Manrope,system-ui,sans-serif; font-size:.72rem; font-weight:600; color:#c9a33c; width:fit-content; }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Fixed bar that gains a translucent blur once scrolled; gold hover.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-link\">Services</a><a class=\"ds-link\">About</a><a class=\"ds-link\">Work</a></nav>",
+      "css": ".ds-nav { display:flex; gap:2rem; padding:1rem 2rem; background:rgba(14,19,23,.78); backdrop-filter:blur(16px); border-bottom:1px solid rgba(236,231,219,.12); } .ds-link { color:#a9b0ab; text-decoration:none; font-family:Manrope,system-ui,sans-serif; font-size:.9rem; font-weight:500; transition:color .25s; } .ds-link:hover { color:#c9a33c; }"
+    },
+    {
+      "name": "Scope Calculator Sheet",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "The signature cream paper sheet — scope score on a 10-point scale, no invented prices.",
+      "html": "<div class=\"ds-sheet\"><h3 class=\"ds-sh\">Your Selection</h3><div class=\"ds-total\"><span>Scope score</span><b>6</b></div><p class=\"ds-note\">Scope 6/10 — exact price after a free consultation.</p></div>",
+      "css": ".ds-sheet { background:#f4eddc; color:#1d1710; border-radius:18px; padding:2rem; box-shadow:0 24px 60px rgba(0,0,0,.35); font-family:Manrope,system-ui,sans-serif; } .ds-sh { font-family:Sora,system-ui,sans-serif; font-size:1rem; font-weight:800; margin-bottom:1.25rem; } .ds-total { display:flex; justify-content:space-between; align-items:center; padding:.75rem 0; border-top:1px solid rgba(29,23,16,.14); font-weight:800; } .ds-total b { font-family:Sora,system-ui,sans-serif; font-size:1.5rem; color:#3457c4; } .ds-note { text-align:center; font-size:.82rem; color:rgba(29,23,16,.62); margin-top:.75rem; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Marbling Bath",
+    "overview": "Nextra is a marbling studio. The whole visual system is one bath of ink-green water (#0e1317) holding a handful of separated luminous pigments — ultramarine, gold, rose, cream. Every idea enters as a single drop, is shaped by a single comb pass, and is lifted to the paper in a single motion: \"One idea, one lift to launch.\" Pigment displaces; it never mixes. The page refuses the near-black + neon + gradient-blend agency template. Depth comes from pigment fields floating in the bath and cream paper sheets rising above it. The interface is a sequence of pulls: you scroll and the comb sweeps the bath; you reach a cream paper form and that is the sheet being lifted out. Gold is the live pigment. It is the only color used for conversion — every call to action, the primary button, the drop-mark in the logo. Its rarity is the craft.",
+    "keyCharacteristics": [
+      "Dark ink-green bath with separated luminous pigment fields (never blended gradients).",
+      "Cream paper sheets (#f4eddc) carry only the readable and interactive — forms, the scope calculator.",
+      "Comb hairlines and the gold drop mark repeat the marbling signature.",
+      "One authored motion moment: the canvas comb sweep in the marbling portal, gated on prefers-reduced-motion.",
+      "Sora for Latin display, Manrope for Latin body, Cairo for all Arabic — full RTL mirror.",
+      "No fake data anywhere: no invented stats, clients, testimonials, or prices."
+    ],
+    "rules": [
+      { "name": "The One Drop Rule", "body": "Gold is used for exactly one conversion accent per viewport. If a screen already has a gold CTA, nothing else on that screen competes in gold. Its scarcity is the craft.", "section": "colors" },
+      { "name": "The Displacement Rule", "body": "Pigment fields never merge into new hues. Overlays and radial reveals use the bath's own color or single-alpha pigment — never two pigments blended into a third color.", "section": "colors" },
+      { "name": "The Paper Rule", "body": "Cream paper carries only the readable and the interactive. If a surface is informational decoration, it stays in the bath; if the visitor must read or act on it, it lifts to paper.", "section": "colors" },
+      { "name": "The Cairo Rule", "body": "When the document flips to Arabic (dir=rtl), every heading and body token swaps to Cairo at the same weight ladder. Latin numerals and code remain in Manrope/Sora. Arabic is not a secondary styling pass; it is the same type system mirrored.", "section": "typography" },
+      { "name": "The Flat-In-Bath Rule", "body": "Surfaces resting in the bath are near-flat (rgba(236,231,219,.035) fill, hairline border). Depth appears only as response — hover, focus, or paper lift. No drop-shadow on text anywhere.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do treat every section as a pull through the bath: dark floor, one or two pigment accents, gold reserved for the conversion action.",
+      "Do lift readable/interactive surfaces to cream paper (#f4eddc) when the visitor must read or act on them.",
+      "Do keep pigment fields separated — overlapping fields may displace (alpha reveal) but never mix into a new hue.",
+      "Do use Sora for Latin headings and Cairo for all Arabic, mirroring layout in RTL.",
+      "Do respect prefers-reduced-motion: static combed portal, content visible immediately, no GSAP entrance or parallax, no JS smooth scroll.",
+      "Do keep every conversion word in the gold pigment: CTA labels, primary buttons, accent spans."
+    ],
+    "donts": [
+      "Don't invent data — no stats, client names, testimonials, or currency prices that were never agreed.",
+      "Don't fade one pigment into another as a flat gradient; depth comes from tonal bath layers and paper lift.",
+      "Don't add a second animated accent to compete with the hero badge pulse — it is the only infinite animation.",
+      "Don't ship a surface with sharp corners on anything clickable; interactive geometry is pill or circle.",
+      "Don't let gold appear more than once per viewport as a conversion accent — the One Drop Rule is the brand's restraint."
+    ]
+  }
+}

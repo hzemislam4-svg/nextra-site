@@ -1,0 +1,11 @@
+# Quality-bar reference images — copyright of impeccable.style, not redistributable
+.impeccable/qb/
+
+# OS / editor junk
+Thumbs.db
+.DS_Store
+*.swp
+
+# Local runtime / tooling
+node_modules/
+package-lock.json
