@@ -1584,7 +1584,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (portalPct > 0.12 && !donePass[0]) startPass(0);
             if (portalPct > 0.35 && !donePass[1]) startPass(1);
             if (portalPct > 0.6 && !donePass[2]) startPass(2);
-            if (portalContent) portalContent.classList.toggle('visible', portalPct > 0.55 && portalPct < 0.9);
+            if (portalContent) portalContent.classList.toggle('visible', portalPct < 0.97);
         }, { passive: true });
 
         let lastCombCx = -1;
